@@ -1,0 +1,163 @@
+{
+ "categories": [
+  {
+   "definition": "Government policy, regulation, and safety or governance publications.",
+   "keywords": [
+    "policy",
+    "safety",
+    "regulation",
+    "regulatory",
+    "governance",
+    "alignment",
+    "responsible ai",
+    "red teaming",
+    "red-teaming",
+    "misuse",
+    "transparency report",
+    "executive order",
+    "legislation"
+   ],
+   "name": "Policy and Safety",
+   "priority": 1,
+   "sources": []
+  },
+  {
+   "definition": "Funding rounds, acquisitions, partnerships, and commercial results.",
+   "keywords": [
+    "funding",
+    "raises",
+    "raised",
+    "acquisition",
+    "acquires",
+    "partnership",
+    "partner with",
+    "revenue",
+    "valuation",
+    "investment",
+    "series a",
+    "series b",
+    "series c",
+    "ipo"
+   ],
+   "name": "Business and Funding",
+   "priority": 2,
+   "sources": []
+  },
+  {
+   "definition": "Research papers, benchmarks, datasets, and technical methods.",
+   "keywords": [
+    "we present",
+    "we propose",
+    "we introduce",
+    "paper",
+    "benchmark",
+    "dataset",
+    "study",
+    "experiments",
+    "framework",
+    "method",
+    "preprint",
+    "arxiv"
+   ],
+   "name": "Research Paper",
+   "priority": 3,
+   "sources": [
+    "arXiv cs.AI"
+   ]
+  },
+  {
+   "definition": "Announcements of new or updated AI models and their availability.",
+   "keywords": [
+    "introducing",
+    "new model",
+    "gpt-5",
+    "gpt-4",
+    "llama",
+    "gemini",
+    "claude",
+    "mistral",
+    "foundation model",
+    "open weights",
+    "open-weight",
+    "model release",
+    "releasing",
+    "now available in the api",
+    "frontier model"
+   ],
+   "name": "Model Release",
+   "priority": 4,
+   "sources": []
+  },
+  {
+   "definition": "Product launches, platform features, developer tooling, and integrations.",
+   "keywords": [
+    "api",
+    "platform",
+    "copilot",
+    "studio",
+    "agents",
+    "agent",
+    "launch",
+    "launches",
+    "available",
+    "preview",
+    "developer",
+    "developers",
+    "integration",
+    "plugin",
+    "sdk",
+    "app"
+   ],
+   "name": "Product and Platform",
+   "priority": 5,
+   "sources": []
+  },
+  {
+   "definition": "Market reports, surveys, adoption data, and industry commentary.",
+   "keywords": [
+    "report",
+    "survey",
+    "adoption",
+    "market",
+    "trend",
+    "trends",
+    "forecast",
+    "analysis",
+    "outlook",
+    "state of ai",
+    "index"
+   ],
+   "name": "Industry Analysis",
+   "priority": 6,
+   "sources": []
+  },
+  {
+   "definition": "Agent-promoted rule (2026-12-06): items mentioning 'openai' that no earlier rule classified. Promoted because 5 unclassified items mentioned it.",
+   "keywords": [
+    "openai"
+   ],
+   "name": "Promoted: openai",
+   "priority": 7,
+   "promoted_by": "agent",
+   "promoted_date": "2026-12-06",
+   "sources": []
+  },
+  {
+   "definition": "Agent-promoted rule (2026-12-06): items mentioning 'build' that no earlier rule classified. Promoted because 4 unclassified items mentioned it.",
+   "keywords": [
+    "build"
+   ],
+   "name": "Promoted: build",
+   "priority": 8,
+   "promoted_by": "agent",
+   "promoted_date": "2026-12-06",
+   "sources": []
+  }
+ ],
+ "description": "Classification rules for the baseline, ruleset version 1. Rules are evaluated in ascending priority order; the first matching rule wins. A rule matches when any of its keywords appears in the item title or text, or when the item source is listed in its sources field. An item that matches no rule is never force-classified: it is written to Open Items with the reason 'No classification rule matched'. The only way this file changes at run time is the bounded rule promotion in the evolve step (see config/evolution.json): a promoted rule is marked promoted_by agent with its promotion date, and the ruleset version increments. All other changes are human commits.",
+ "match_fields": [
+  "title",
+  "text"
+ ],
+ "version": 3
+}
