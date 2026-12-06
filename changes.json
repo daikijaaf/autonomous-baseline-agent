@@ -1,0 +1,131 @@
+{
+  "changes": [
+    {
+      "change": "All changes made while the project was first built and demonstrated (initial ruleset, the six demonstration runs, and the ruleset's evolution to version 3 through two agent rule promotions).",
+      "date": "before 2026-12-06",
+      "record": "no record (記録なし): no change record was kept at the time. The outcomes of those changes are visible in the Evolution Log sheet of the workbook, which the agent itself maintained, but no before/after outcome comparison was recorded."
+    },
+    {
+      "after": {
+        "committed_dots_whose_category_changes": [
+          "Introducing AlphaProof Code: a breakthrough in verifying complex software at depth (DeepMind Blog): Model Release -> Product and Platform",
+          "New in AWS Quick: More capable flows, an updated web experience, and agents that work together (AWS Machine Learning Blog): Model Release -> Product and Platform",
+          "Introducing managed cluster extensions for observability and user management in Amazon SageMaker HyperPod Slurm (AWS Machine Learning Blog): Model Release -> Product and Platform",
+          "Introducing Amazon SageMaker HyperPod Global Inference Gateway: One endpoint across Regions and clusters (AWS Machine Learning Blog): Model Release -> unclassified (open item)",
+          "Introducing enhanced infrastructure observability in Amazon SageMaker HyperPod (AWS Machine Learning Blog): Model Release -> unclassified (open item)"
+        ],
+        "fixture_items_classified_model_release": 225,
+        "of_the_162_removed": "86 became unclassified (open items), 47 moved to Product and Platform, 4 to Industry Analysis, 25 fell through to lower-priority agent-promoted rules"
+      },
+      "before": {
+        "committed_dots_checked": 75,
+        "fixture_items_classified_model_release": 387,
+        "note": "Fixture-wide count over all 2,465 saved feed items, toggling only the Model Release generic-verb handling on the same ruleset. The pre-fix rules reproduce all 75 committed dot categories exactly (0 mismatches), which validates the comparison method."
+      },
+      "change": "Classification fix: the generic announcement verbs 'introducing' and 'releasing' were removed as standalone keywords of the Model Release category and replaced with keyword groups (the verb plus a model term, all required). Ruleset reset to the initial state (version 1, six human-written categories); the initial ruleset is bundled as config/rules.initial.json and a reset command (python -m baseline_agent reset) restores it and clears the output state.",
+      "date": "2026-12-06",
+      "reason": "External evaluation reproduced the defect: items whose only Model Release signal was the word 'introducing' were classified as model releases (for example an article announcing cluster extensions for a compute service). Separately, the committed ruleset had already evolved to version 3, so a fresh clone could not reproduce the README's Run A numbers."
+    },
+    {
+      "change": "Reproducibility restored and verified: from the initial state (reset), the documented six-run snapshot sequence was executed twice (in the project and in a clean copy) and produced identical numbers in both passes.",
+      "date": "2026-12-06",
+      "measured": {
+        "final": {
+          "connections": 126,
+          "dots": 73,
+          "evolution_log_entries_after_demo": 46,
+          "open_items": 47,
+          "registered_models": 26
+        },
+        "run_a": {
+          "active_models": 2,
+          "added": 44,
+          "connections": 61,
+          "fetched": 2431,
+          "gap_unmet": 0,
+          "open_items_raised": 16
+        },
+        "run_a2": {
+          "added": 0,
+          "duplicates_skipped": 60,
+          "fetched": 1503
+        },
+        "run_b": {
+          "active_models": 0,
+          "added": 0,
+          "fetched": 1503,
+          "gap_unmet": 1
+        },
+        "run_c": {
+          "infeasible": true,
+          "open_items_raised": 1
+        },
+        "run_d1": {
+          "added": 0,
+          "fetched": 2411,
+          "gap_unmet": 6
+        },
+        "run_d2": {
+          "active_models": 24,
+          "added": 29,
+          "connections": 126,
+          "fetched": 962,
+          "gap_unmet": 4,
+          "open_items_raised": 30
+        }
+      }
+    },
+    {
+      "change": "Outcome classification implemented: every registered model now carries one of four verification categories (unverified, verified_surviving, weakened, retired), computed in baseline_agent/model.py, stored per model in state, shown in the Model sheet (Verification Status and Inspection Opportunities columns), and summarized as state.outcome and in the gap report. An inspection opportunity is counted only for a run after registration that brought in new dots; re-reading the same data never counts. The goal spec (config/goal.json) was rewritten in outcome language; its target_state keys and values, steps, constraints, and sources are unchanged, so planning behaviour is unchanged.",
+      "date": "2026-12-06",
+      "measured_after": {
+        "note": "All 24 active models were registered on 2026-12-06 (Run D2) and have had zero inspection opportunities since registration; the two retired models (M-001, M-002) each accumulated 1 opportunity (Run D2) before and after their retirement. Zero verified outcomes is the honest current value, not a defect in the counting.",
+        "registered_models": 26,
+        "retired": 2,
+        "unverified": 24,
+        "verified_surviving": 0,
+        "weakened": 0
+      }
+    },
+    {
+      "change": "First live collection run executed and recorded (see output/live-runs.md).",
+      "date": "2026-12-06",
+      "measured": {
+        "added": 0,
+        "duplicates_skipped": 25,
+        "failures": 0,
+        "fetched": 928,
+        "fetched_at": "2026-12-06T06:31:36+00:00",
+        "mode": "live",
+        "on_time": true,
+        "processed": 25,
+        "source": "Hugging Face Blog RSS (https://huggingface.co/blog/feed.xml), the only goal source still active"
+      }
+    },
+    {
+      "change": "Test CI added (.github/workflows/test.yml, Python 3.12, unittest discover), matching the other lab projects. Test suite grew from 10 to 21 tests (verification categories, inspection counting including the re-read rule, keyword groups, the bundled initial ruleset, and a pipeline-level check that snapshot re-runs stamp categories without counting as inspections).",
+      "date": "2026-12-06",
+      "measured": {
+        "result": "all passing locally; CI run status is not claimed until the workflow has run on GitHub",
+        "tests_after": 21,
+        "tests_before": 10
+      }
+    },
+    {
+      "change": "Verification definition tightened: the days-only path to verified_surviving was removed. A model is now verified_surviving only after at least 3 inspection opportunities (later runs that brought in new dots) since registration with its falsifier never met. Elapsed time alone never verifies. VERIFICATION_MIN_DAYS and the elapsed-days branch were removed from baseline_agent/model.py; the definition text was updated in the README, config/goal.json, the workbook Model sheet description, and the generated docs.",
+      "date": "2026-12-06",
+      "type": "evaluation-side change (outcome definition)",
+      "reason": "Claude's review pointed out the hole in the previous definition: the alternative condition 'at least 14 days elapsed since registration' could be met without a single run taking place in that span, so a model would have become verified_surviving without its falsifier ever being checked. The rule was unified on inspection opportunities only rather than kept as a hybrid (some opportunities plus elapsed days), because time passing without new dots gives the falsifier nothing to be checked against and a hybrid would keep a weaker form of the same hole.",
+      "approver": "Jeff (decision delegated to Muse on 2026-12-06, requirements v2.6)",
+      "measured": {
+        "before": "Definition: at least 3 inspection opportunities OR at least 14 days elapsed, falsifier never met. Applied to the committed registry: verified_surviving 0, unverified 24, weakened 0, retired 2 (no model had reached 14 days yet, so the days path had not fired; from 2026-12-20 it would have promoted all 24 active models to verified with zero inspections).",
+        "after": "Definition: at least 3 inspection opportunities, falsifier never met; elapsed time never counts. Recomputed from output/state.json under the new code: verified_surviving 0, unverified 24, weakened 0, retired 2, unchanged, and still 0 when evaluated as of 2027-12-06.",
+        "tests_before": 21,
+        "tests_after": 22,
+        "tests_note": "The old test that pinned the 14-day path (test_verified_after_fourteen_days) was replaced by two tests pinning the new rule: a model 14 days or a year past registration with 0 inspection opportunities stays unverified, and elapsed time does not substitute for missing inspections at 2 opportunities. All 22 tests pass."
+      }
+    }
+  ],
+  "description": "Machine-readable change record for this project. Every change is recorded with the outcome metrics before and after it. Changes made before this record was created have no record and are marked as such; nothing is reconstructed retrospectively.",
+  "unit_of_outcome": "verified surviving model"
+}

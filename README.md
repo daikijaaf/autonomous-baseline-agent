@@ -2,13 +2,15 @@
 
 An autonomous agent that builds and maintains a structured baseline of public AI industry developments in a fixed spreadsheet workbook. It collects public information, classifies it under explicit rules, structures it into the workbook, and logs what it could not resolve as open items instead of guessing. On top of the baseline it runs four analysis layers: quantitative metrics, qualitative coding, a connection layer that links the collected items to each other, and a modeling layer that turns patterns into structured hypotheses with falsifiers. It also measures the gap between its goal's target state and its measured state, and changes its own collection, rules, and thresholds in bounded, logged ways to close that gap.
 
+The project's unit of outcome is the **verified surviving model**: a registered model that, after registration, has passed at least three inspection runs that brought in new dots, without ever meeting its falsifier. Elapsed time alone never verifies a model. Every registered model carries one of four verification categories (unverified, verified_surviving, weakened, retired). Dots, connections, and unverified models are inputs and intermediate indicators, not the outcome. See [Outcome](#outcome-what-counts-in-three-tiers) for the current values, stated plainly: as of the last run, 0 of 26 registered models are verified surviving.
+
 The agent is goal-driven, not time-triggered. **There is no schedule.** No cron, no daily run, no fixed wake-up time. A run starts when a human gives it a goal and an absolute deadline. Two inputs drive each run: the deadline, from which the plan is derived backward, and the gap stored by the previous run, which decides the run's form (expanded, standard, or contracted collection).
 
 Its only output is the workbook (`output/baseline.xlsx`), CSV mirrors of each sheet (`output/csv/`), its state file (`output/state.json`), and a gap report (`output/gap-report.md`). It sends no messages, publishes nothing, and writes nowhere else, with one designed exception: the bounded rule-promotion path may append one rule to `config/rules.json` (see Evolution).
 
 ## Sample output
 
-The files in [`output/`](output/) are the genuine artifacts of the demonstration runs described below, last written by Run D2 on 2026-12-06: [baseline.xlsx](output/baseline.xlsx) (75 baseline dots, 126 connections, 26 registered models, 46 evolution log entries), the [CSV mirrors](output/csv/), [state.json](output/state.json), and the [gap report](output/gap-report.md) from that final run. They are committed as the sample output of the project, not regenerated mock data.
+The files in [`output/`](output/) are the genuine artifacts of the demonstration runs described below plus one live run, last written by the live run on 2026-12-06: [baseline.xlsx](output/baseline.xlsx) (73 baseline dots, 126 connections, 26 registered models, 47 evolution log entries), the [CSV mirrors](output/csv/), [state.json](output/state.json), the [gap report](output/gap-report.md) from that final run, and the [live collection record](output/live-runs.md). They are committed as the sample output of the project, not regenerated mock data.
 
 ## Concept: connecting the dots
 
@@ -20,7 +22,7 @@ This design takes its essence from Steve Jobs' 2005 Stanford commencement addres
 
 ## Operating model: goal-backward, gap-driven
 
-Input is a goal spec (`config/goal.json`): objective, deadline, definition of done, deliverable, constraints, step estimates, a drop order for optional steps, and a target state (minimum dots, minimum dots per category, maximum uncoded share, minimum connections, minimum models, minimum distinct sources). From the deadline, the planner subtracts the buffer and then each step's estimated duration, in reverse order, to compute the latest start and latest finish of every step. Execution tracks actual elapsed time against that plan. On variance, a step overrunning, a source slow or dead, the agent re-plans from the current time: optional steps are dropped in the defined order until the remaining plan fits. If even the required steps no longer fit, the run stops and the infeasibility is recorded as an open item with the needed and available seconds. The agent never delivers late silently and never guesses to fill a gap.
+Input is a goal spec (`config/goal.json`): objective, deadline, definition of done, deliverable, constraints, step estimates, a drop order for optional steps, and a target state (minimum dots, minimum dots per category, maximum uncoded share, minimum connections, minimum models, minimum distinct sources). The objective is stated as an outcome (models that survive verification); the target state holds the operational thresholds the gap is measured against. From the deadline, the planner subtracts the buffer and then each step's estimated duration, in reverse order, to compute the latest start and latest finish of every step. Execution tracks actual elapsed time against that plan. On variance, a step overrunning, a source slow or dead, the agent re-plans from the current time: optional steps are dropped in the defined order until the remaining plan fits. If even the required steps no longer fit, the run stops and the infeasibility is recorded as an open item with the needed and available seconds. The agent never delivers late silently and never guesses to fill a gap.
 
 At the end of every run the agent computes the **gap**: for each target-state condition, the target, the measured current value, and whether it is met. The gap is stored in `state.json`, summarized in the Change Log, and written out in `output/gap-report.md`. The stored gap then shapes the next run's form (see Evolution): a large gap expands collection, a closed gap contracts it.
 
@@ -72,7 +74,7 @@ Rule-based coding, configured in `config/qualitative.json`, applied to each dot'
 - **Entities**: extracted only from a configured list of 19 names (OpenAI, Anthropic, Google, Google DeepMind, Microsoft, Meta, NVIDIA, and similar).
 - **Keywords**: matched from a configured vocabulary of 35 terms.
 
-A dot that no claim-type rule covers is coded **uncoded** and counted. It is never silently forced into a code. In the final demonstration corpus, 28 of 75 dots (37.3%) are uncoded; most are Hacker News items whose feeds carry no text beyond the title.
+A dot that no claim-type rule covers is coded **uncoded** and counted. It is never silently forced into a code. In the final demonstration corpus, 28 of 73 dots (38.4%) are uncoded; most are Hacker News items whose feeds carry no text beyond the title.
 
 ### Connection layer
 
@@ -98,6 +100,31 @@ The rules deliberately privilege slow, structural signals (breadth, composition,
 
 Models persist across runs in a registry (the Model sheet) with a status: active, weakened, or retired. On every run each registered model is re-checked against all current dots: new supporting dots reset its no-news counter, and a model whose falsifier condition is met becomes weakened, then retired when the condition is met again on a later run. Status changes are recorded in the Evolution Log with the evidence.
 
+On top of the registry status, each model carries a **verification category**, the project's unit of outcome: **unverified**, **verified_surviving**, **weakened**, or **retired**. A model is verified_surviving only after enough genuine inspection opportunities since registration: at least 3 later runs in which new dots actually arrived, with its falsifier condition never met in that span. A run that adds no new dots is a re-read of the same data and never counts as an inspection opportunity; each model's opportunity count is stored with it and shown in the Model sheet. Elapsed time alone never verifies a model. This definition was tightened on 2026-12-06: an earlier version also treated 14 days elapsed since registration as sufficient on its own, which would have promoted a model to verified_surviving without a single inspection if the agent simply was not run. The rule was unified on inspection opportunities only, because time passing without new dots gives the falsifier nothing to be checked against, and a hybrid rule (some opportunities plus elapsed days) would keep a weaker form of the same hole. The tightening does not change the current values below: no registered model had reached the 14-day mark, so no model had been verified through the removed path.
+
+## Outcome: what counts, in three tiers
+
+Metrics are displayed in three tiers. Tier 1 is the outcome. Tier 2 holds the inputs to the cost per outcome. Tier 3 holds the breakdown and intermediate indicators. Usage counts (items fetched, runs, steps) are never the headline.
+
+**Tier 1, the outcome: verified surviving models: 0** of 26 registered models (0%), as of 2026-12-06. Verification categories across the registry: unverified 24, verified_surviving 0, weakened 0, retired 2. The honest reason the count is zero: all 24 active models were registered on 2026-12-06 (Run D2, the last demonstration run) and have had zero inspection opportunities since registration. The two retired models (M-001, M-002) each accumulated 1 inspection opportunity (Run D2 brought in new dots after their registration) and are retired, not outcomes.
+
+**Tier 2, cost-per-outcome inputs.** There is no LLM and no API spend anywhere in this project; the cost of a run is wall-clock time and fetched volume. Across the 7 runs recorded so far (6 snapshot, 1 live): 9,738 items fetched in total, 73 dots added. Cost per verified outcome is not yet computable, because the outcome count is 0; the inputs are recorded here so it can be computed the moment an outcome exists.
+
+**Tier 3, breakdown and intermediate indicators.** 73 dots from 7 sources; 126 connections; 46 unclassified items held as open items; uncoded share 38.4% (28 of 73 dots); 47 self-changes in the Evolution Log.
+
+The outcome unit, defined in the common format:
+
+| Item | Definition |
+| --- | --- |
+| Unit name | Verified surviving model |
+| How one unit is counted | One registered model whose verification category is verified_surviving. Counted once per model, in `state.json` (`outcome.counts`), in the gap report, and per model in the Model sheet's Verification Status column |
+| Pass conditions | After registration: at least 3 later runs that brought in new dots (inspection opportunities); and the model's falsifier condition never met in that span (a falsifier hit moves the model to weakened, then retired, instead). Elapsed time alone never verifies a model (definition tightened 2026-12-06; see the verification category paragraph above) |
+| Who or what judges | Deterministic code (`verification_status` in `baseline_agent/model.py`), recomputed on every run. No human or LLM judgment is involved in the classification itself; the generation thresholds and falsifiers it depends on are configuration, and changing them is a human decision |
+| Denominator | All models in the registry: 26 at the current measurement |
+| Excluded from the count | Dots (an input, reported in tier 3 and separately as "dots whose classification a human has confirmed", a metric that requires human confirmation work not yet done, so it is not reported with a value); weakened and retired models (reported in their own categories); models registered by the current run (they have had no inspection opportunity yet) |
+| Prerequisite work | A model must first be registered by the modeling layer (a threshold pattern over accumulated dots), then at least 3 later runs must each bring in genuinely new dots while the model's falsifier is checked and never met |
+| Current value | 0 verified surviving models (24 unverified, 0 weakened, 2 retired), as of 2026-12-06 |
+
 ## Evolution: closing the gap by changing itself
 
 When the gap between the goal and the current state is large, the agent keeps collecting, changes its own form, and keeps evolving, through concrete, bounded, logged mechanisms only. All bounds live in `config/evolution.json`. Every self-change is recorded in the Evolution Log sheet (and `output/csv/evolution_log.csv`) with a timestamp, the kind of change, the detail, the reason (the gap or metric that triggered it), and before and after values where applicable. Nothing changes silently, and the agent never edits its own code.
@@ -112,7 +139,7 @@ Sources have states in `state.json`: active, reserve, retired. The reserve pool 
 
 ### Rule promotion (the one configuration write)
 
-If the share of items in a run that matched no classification rule exceeds 20%, the evolve step mines the unclassified items for frequent keywords. A candidate rule is promoted into `config/rules.json` only when the keyword would code at least 3 unclassified items and does not collide with an existing category's keywords (neither as an exact keyword nor as a token inside one). The promoted rule is appended at the lowest priority, marked `promoted_by: agent` with the run date, and the ruleset version increments. If no candidate qualifies, an open item is raised instead. This is the only way rules change at run time, and the only file outside `output/` the agent may write.
+If the share of items in a run that matched no classification rule exceeds 20%, the evolve step mines the unclassified items for frequent keywords. A candidate rule is promoted into `config/rules.json` only when the keyword would code at least 3 unclassified items and does not collide with an existing category's keywords (neither as an exact keyword nor as a token inside one). The promoted rule is appended at the lowest priority, marked `promoted_by: agent` with the run date, and the ruleset version increments. If no candidate qualifies, an open item is raised instead. This is the only way rules change at run time, and the only file outside `output/` the agent may write. Because runs change `config/rules.json`, the initial ruleset (version 1) is bundled as `config/rules.initial.json`, and `python -m baseline_agent reset` restores it and clears the output state; the committed `config/rules.json` is that initial state.
 
 ### Approach adaptation
 
@@ -122,13 +149,35 @@ Model-generation thresholds adapt one step per run, between configured floors an
 
 Every run writes `output/gap-report.md`: goal, current state, gap per condition, what the agent changed about itself this run, and the plan for the next run. The next run's backward plan is derived from the deadline and the current gap: while the gap is large, the plan expands collection (more active sources, higher item budget up to the ceiling); as conditions are met, the plan contracts (optional sources collect nothing, the standard budget returns).
 
+## Reproducing the demonstration
+
+The demonstration below is a fixed sequence of snapshot runs from the initial state. To reproduce every number in it from a fresh clone:
+
+```bash
+pip install -r requirements.txt
+
+# Restore the initial state: ruleset version 1 and an empty output/
+python -m baseline_agent reset
+
+# Run A, A2 (standard goal), then B and C, then D1 and D2 (evolution-demo goal).
+# Each deadline is an absolute time; use a point the stated offset in the future.
+python -m baseline_agent run --mode snapshot --deadline <now + 3600s>
+python -m baseline_agent run --mode snapshot --deadline <now + 3600s>
+python -m baseline_agent run --mode snapshot --deadline <now + 360s>
+python -m baseline_agent run --mode snapshot --deadline <now + 120s>
+python -m baseline_agent run --mode snapshot --goal config/goal.evolution-demo.json --deadline <now + 3600s>
+python -m baseline_agent run --mode snapshot --goal config/goal.evolution-demo.json --deadline <now + 3600s>
+```
+
+This sequence was executed twice from the initial state on 2026-12-06 (once in this project, once in a clean copy) and produced identical numbers in both passes; those are the numbers below. The runs are deterministic: snapshot mode reads the saved feed responses in `fixtures/`, and nothing in the pipeline depends on the wall clock except the deadline arithmetic and the run dates recorded in the logs.
+
 ## Backward planning: demonstration runs
 
 All runs use snapshot mode (saved feed responses, no network) against a fresh `output/` and differ only in the goal and deadline given. Actual durations are far below estimates because snapshot mode reads local files.
 
 ### Run A: feasible deadline (60 minutes), standard goal
 
-Latest start times derived from the deadline (T = deadline): collect T-460s, extra_sources T-340s, classify T-250s, enrich T-220s, quant T-160s, qual T-145s, connect T-130s, model T-110s, evolve T-90s, write T-80s. Every step ran; the largest actual was classify at 0.2s. Result: fetched 2,431 items, added 44 dots, raised 16 open items, computed 61 connections, registered 2 active models (R1 for ChatGPT and for OpenAI), finished on time. The unclassified share was 26.7% (16 of 60 processed), above the 20% promotion threshold, so the evolve step promoted the rule "Promoted: openai" (it would code 5 of the 16 unclassified items) and the ruleset went from version 1 to version 2. Gap at the end: 0 unmet conditions.
+Latest start times derived from the deadline (T = deadline): collect T-460s, extra_sources T-340s, classify T-250s, enrich T-220s, quant T-160s, qual T-145s, connect T-130s, model T-110s, evolve T-90s, write T-80s. Every step ran. Result: fetched 2,431 items, added 44 dots, raised 16 open items, computed 61 connections, registered 2 active models (R1 for ChatGPT and for OpenAI), finished on time. The unclassified share was 26.7% (16 of 60 processed), above the 20% promotion threshold, so the evolve step promoted the rule "Promoted: openai" (it would code 5 of the 16 unclassified items) and the ruleset went from version 1 to version 2. Gap at the end: 0 unmet conditions.
 
 ### Run A2: idempotency re-run (60 minutes)
 
@@ -140,7 +189,7 @@ The full plan needs 460s, so the re-plan dropped the optional steps in the defin
 
 ### Run C: infeasible deadline (120 seconds)
 
-The required steps need 310s including buffer; only 120s were available. The agent stopped before collecting anything, recorded an open item ("Goal infeasible: required steps need 310s including buffer, but only 120s remain before the deadline"), and wrote the workbook with that record. No partial baseline was produced and nothing was delivered late.
+The required steps need 310s including buffer; only 120s were available. The agent stopped before collecting anything, recorded an open item ("Goal infeasible: required steps need 310s including buffer, but only 119s remain before the deadline"), and wrote the workbook with that record. No partial baseline was produced and nothing was delivered late.
 
 ## Evolution demonstration: Runs D1 and D2
 
@@ -152,19 +201,35 @@ Fetched 2,411 (google_ai_blog already retired), added 0, 60 duplicates. The two 
 
 ### Run D2: the agent changes form (60 minutes)
 
-The stored gap was large, so this run expanded before collecting anything: all three reserve sources (deepmind_blog, bair_blog, aws_ml_blog) were activated in pool order and the item budget rose from 60 to the ceiling of 120, each change logged. Collection then ran on the activated reserves plus huggingface_blog (the original sources being retired): fetched 962, added 31 new dots (BAIR Blog 10, AWS Machine Learning Blog 9, DeepMind Blog 7, Hugging Face Blog 5), raised 28 open items. Looking backwards over the enlarged corpus: connections rose from 61 to 126, and 24 new models entered the registry as active (R1 for 10 entities, R2 for 2 categories whose shares rose as the corpus composition changed, R3 for 12 entity threads, possible because the new dots widened the corpus window back to May 2026). The unclassified share this run was 47.5% (28 of 59 processed), so a second rule was promoted: "Promoted: build" (ruleset version 3), which would code 4 of the 44 unclassified items then on record. Gap at the end: 4 unmet conditions (min_dots 75 of 200, min_dots_per_category 3 of 20, uncoded share 37.3% against 10%, connections 126 of 150); min_models and min_distinct_sources (7) are now met. The full record of every self-change is in the Evolution Log: 46 entries across the six runs (26 model additions, 4 threshold adjustments, 4 source retirements, 3 source activations, 3 form changes, 2 rule promotions, 2 model weakenings, 2 model retirements).
+The stored gap was large, so this run expanded before collecting anything: all three reserve sources (deepmind_blog, bair_blog, aws_ml_blog) were activated in pool order and the item budget rose from 60 to the ceiling of 120, each change logged. Collection then ran on the activated reserves plus huggingface_blog (the original sources being retired): fetched 962, added 29 new dots (BAIR Blog 10, AWS Machine Learning Blog 7, DeepMind Blog 7, Hugging Face Blog 5), raised 30 open items. Looking backwards over the enlarged corpus: connections rose from 61 to 126, and 24 new models entered the registry as active (R1 for 10 entities, R2 for 2 categories whose shares rose as the corpus composition changed, R3 for 12 entity threads, possible because the new dots widened the corpus window back to May 2026). The unclassified share this run was 50.8% (30 of 59 processed), so a second rule was promoted: "Promoted: amazon" (ruleset version 3), which would code 4 of the 46 unclassified items then on record. Gap at the end: 4 unmet conditions (min_dots 73 of 200, min_dots_per_category 3 of 20, uncoded share 38.4% against 10%, connections 126 of 150); min_models and min_distinct_sources (7) are now met. The full record of every self-change is in the Evolution Log: 47 entries across the seven runs recorded so far (26 model additions, 4 threshold adjustments, 4 source retirements, 3 source activations, 4 form changes, 2 rule promotions, 2 model weakenings, 2 model retirements).
+
+## Live collection
+
+The demonstration above is snapshot mode throughout. One live run has also been executed and is recorded in [`output/live-runs.md`](output/live-runs.md): on 2026-12-06T06:31:36+00:00 the agent fetched the Hugging Face Blog RSS feed over the network (928 items fetched, 25 processed under the per-source cap, 25 duplicates skipped, 0 new dots, 0 failures, on time). It was the only goal source still active: the four original required sources had been retired during the demonstration sequence. The run is row 7 of the Change Log (mode "live"), and the committed `output/gap-report.md` is the report that run wrote (gap against the standard goal: 0 unmet conditions). Until further live runs are recorded there, live collection is a single recorded instance, not a standing claim.
+
+## Classification rules: the generic-verb fix (2026-12-06)
+
+The Model Release category previously held the generic announcement verbs "introducing" and "releasing" as standalone keywords, so any item whose text merely said "introducing" was classified as a model release. The verbs are now keyword groups (verb plus a model term, all required), so they classify only together with a model signal. Measured before and after, over all 2,465 saved feed items, toggling only this handling on the same ruleset: items classified Model Release fell from 387 to 225; of the 162 removed, 86 became unclassified (open items), 47 moved to Product and Platform, 4 to Industry Analysis, and 25 fell through to lower-priority agent-promoted rules. Against the previously committed corpus, the old rules reproduce all 75 dot categories exactly, and under the fixed rules 5 of those dots change category, none of them a model release:
+
+- "Introducing AlphaProof Code: a breakthrough in verifying complex software at depth" (DeepMind Blog): Model Release → Product and Platform
+- "New in AWS Quick: More capable flows, an updated web experience, and agents that work together" (AWS Machine Learning Blog): Model Release → Product and Platform
+- "Introducing managed cluster extensions for observability and user management in Amazon SageMaker HyperPod Slurm" (AWS Machine Learning Blog): Model Release → Product and Platform
+- "Introducing Amazon SageMaker HyperPod Global Inference Gateway: One endpoint across Regions and clusters" (AWS Machine Learning Blog): Model Release → unclassified (open item)
+- "Introducing enhanced infrastructure observability in Amazon SageMaker HyperPod" (AWS Machine Learning Blog): Model Release → unclassified (open item)
+
+The full before/after record is in [changes.md](changes.md) and [changes.json](changes.json), which also record every other change from 2026-12-06 onward (changes from before that date have no record, and the file says so).
 
 ## Results: the final corpus
 
-After Run D2, the workbook in `output/` holds:
+After Run D2 and the live run, the workbook in `output/` holds:
 
-- **75 dots** from 7 sources: arXiv cs.AI 25, OpenAI News 14, BAIR Blog 10, AWS Machine Learning Blog 9, DeepMind Blog 7, Hacker News 5, Hugging Face Blog 5. Window: 2026-05-08 to 2026-12-06.
-- **Categories**: Research Paper 20 (26.7%), Policy and Safety 18 (24.0%), Model Release 15 (20.0%), Product and Platform 15 (20.0%), Industry Analysis 4 (5.3%), Business and Funding 3 (4.0%).
-- **Qualitative codes**: claim types result 12, announcement 17, case_study 9, policy_move 7, funding_event 2, uncoded 28 (37.3%). Direction: expansion 7, restriction 1, uncoded 67.
+- **73 dots** from 7 sources: arXiv cs.AI 25, OpenAI News 14, BAIR Blog 10, AWS Machine Learning Blog 7, DeepMind Blog 7, Hacker News 5, Hugging Face Blog 5. Window: 2026-05-08 to 2026-12-06.
+- **Categories**: Research Paper 20 (27.4%), Policy and Safety 18 (24.7%), Product and Platform 18 (24.7%), Model Release 10 (13.7%), Industry Analysis 4 (5.5%), Business and Funding 3 (4.1%).
+- **Qualitative codes**: claim types result 12, announcement 15, case_study 9, policy_move 7, funding_event 2, uncoded 28 (38.4%). Direction: expansion 7, restriction 1, uncoded 65.
 - **Velocity**: dots per ISO week ranges from 1 in the sparse spring weeks to 47 in 2026-W49; the spring dots come from the reserve blogs activated in Run D2, which is exactly the backfill the expansion was for.
 - **126 connections**: 100 shared-keyword pairs across categories (the cap), 13 shared entities, 13 threads.
-- **26 registered models**: 24 active, 2 retired, 0 weakened at the end of Run D2.
-- **45 open items**: 44 unclassified items and 1 infeasible goal.
+- **26 registered models**: 24 active, 2 retired, 0 weakened at the end of the live run. Verification categories: 24 unverified, 0 verified_surviving, 0 weakened, 2 retired (see Outcome).
+- **47 open items**: 46 unclassified items and 1 infeasible goal.
 
 ## Workbook structure
 
@@ -175,9 +240,9 @@ After Run D2, the workbook in `output/` holds:
 | Structure Map | The workbook's own structure: sections, what each sheet holds, update cadence, owner, and the approval boundary (what the agent may do alone, and what it must leave as an open item). It also describes the goal-backward, gap-driven operating model. |
 | Baseline | The dots: date, title, source, URL, category, one-line extractive summary, status. Each dot's qualitative codes are kept in state. |
 | Connections | Connections between dots: ID, type, basis, the dots involved, strength, and detail. |
-| Model | The model registry: statement, underlying mechanism, status, supporting dots, categories, quantitative and qualitative evidence, counter-evidence and limits, and falsifier. |
+| Model | The model registry: statement, underlying mechanism, status, supporting dots, categories, quantitative and qualitative evidence, counter-evidence and limits, falsifier, and the verification category with its inspection-opportunity count. |
 | Evolution Log | Every self-change: timestamp, kind, detail, reason, before, after. Append only. |
-| Classification Rules | The rules from `config/rules.json` rendered as a table: priority, category, definition, keywords, sources. Agent-promoted rules are marked in their definition. |
+| Classification Rules | The rules from `config/rules.json` rendered as a table: priority, category, definition, keywords (keyword groups shown with "(all required)"), sources. Agent-promoted rules are marked in their definition. |
 | Open Items | Unresolved items with reason and date raised: unclassifiable items, failed sources, infeasible goals, failed promotions. |
 | Change Log | One row per run: timestamp, mode, goal, deadline, fetched, added, duplicates skipped, open items raised, failures, steps dropped, plan versus actual per step, on time or not, stop reason, connection and model counts, a metrics summary, and the gap (unmet count and which conditions). |
 
@@ -203,7 +268,7 @@ Reserve pool (`config/source_candidates.json`, fetch-tested 2026-12-06; an MIT N
 | BAIR Blog | RSS | Berkeley Artificial Intelligence Research blog; fixture trimmed to item descriptions |
 | AWS Machine Learning Blog | RSS | Official AWS machine learning blog; fixture trimmed to item descriptions |
 
-Classification rules live in `config/rules.json`. Rules are evaluated in ascending priority order and the first match wins; a rule matches on keywords in the title or text, or on the item's source. An item that matches no rule is never force-classified.
+Classification rules live in `config/rules.json`. Rules are evaluated in ascending priority order and the first match wins; a rule matches on keywords in the title or text, on a keyword group (every keyword in the group must appear), or on the item's source. An item that matches no rule is never force-classified.
 
 ## Guardrails
 
@@ -222,6 +287,9 @@ Requires Python 3.12 and the single dependency in `requirements.txt` (openpyxl).
 ```bash
 pip install -r requirements.txt
 
+# Restore the initial state (ruleset version 1, empty output/)
+python -m baseline_agent reset
+
 # Offline demo on the saved feed responses in fixtures/
 python -m baseline_agent run --mode snapshot --deadline 2026-12-06T12:00:00Z
 
@@ -231,15 +299,17 @@ python -m baseline_agent run --mode snapshot --goal config/goal.evolution-demo.j
 # Live collection from the allowlisted feeds
 python -m baseline_agent run --mode live --deadline 2026-12-06T12:00:00Z
 
-# Tests (snapshot run, idempotency, infeasible goal, connections, models, gap, activation, retirement, promotion bounds, model status)
+# Tests (snapshot run, idempotency, infeasible goal, connections, models, gap, activation,
+# retirement, promotion bounds, model status, verification categories, inspection counting,
+# keyword groups, initial ruleset)
 python -m unittest discover -s tests
 ```
 
-The deadline is an absolute ISO 8601 time. It can also be set in `config/goal.json`; the `--deadline` flag overrides it. Each run prints its backward plan with latest start and finish per step, the actual durations, and the run totals.
+The deadline is an absolute ISO 8601 time. It can also be set in `config/goal.json`; the `--deadline` flag overrides it. Each run prints its backward plan with latest start and finish per step, the actual durations, and the run totals. To reproduce the demonstration numbers in this README, follow [Reproducing the demonstration](#reproducing-the-demonstration) exactly: reset first, then the six runs in order.
 
 ## Launching a goal run on GitHub Actions
 
-`.github/workflows/goal-run.yml` is a manual launch point, nothing more. It has no schedule trigger. From the Actions tab, "Run workflow" asks for the deadline (required), the mode, and an optional max-items override; the workflow installs the dependency, runs the agent toward that deadline, and commits any changes under `output/` back to the repository. The same run can be started from any shell with the CLI above.
+`.github/workflows/goal-run.yml` is a manual launch point, nothing more. It has no schedule trigger. From the Actions tab, "Run workflow" asks for the deadline (required), the mode, and an optional max-items override; the workflow installs the dependency, runs the agent toward that deadline, and commits any changes under `output/` back to the repository. The same run can be started from any shell with the CLI above. A separate workflow, `.github/workflows/test.yml`, runs the test suite on push and pull requests.
 
 ## Documentation (auto-generated)
 
@@ -249,7 +319,7 @@ This project carries its own documentation set, generated by the project itself 
 - `docs/generated/PRD.md`: product requirements (FR-01 to FR-18, NFR-1 to NFR-7, pipeline steps and configuration values).
 - `docs/generated/SDD.md`: software design (modules, design decisions, data structures, stop paths).
 - `docs/generated/TSD.md`: test specification (the parsed test inventory and the known test gaps).
-- `docs/generated/TRACEABILITY.md`: the BO -> FR -> module -> test matrix, with test names verified against `tests/test_smoke.py` at generation time and gaps stated honestly.
+- `docs/generated/TRACEABILITY.md`: the BO -> FR -> module -> test matrix, with test names verified against the test files at generation time and gaps stated honestly.
 
 The set is regenerated automatically at the end of every run: `run_pipeline` in `baseline_agent/run.py` calls the generator through a guarded lazy import after the final workbook, CSV, state, and gap-report writes, so a documentation failure can never break a run. To regenerate it by hand:
 
@@ -267,10 +337,11 @@ Do not edit the files in `docs/generated/` by hand; edit `generate_docs.py` inst
 - Classification and qualitative coding are keyword and source rules. They are auditable and predictable, and they will miss items that need semantic judgment; classification misses land in Open Items by design, and coding misses are counted as uncoded, but both rates depend on how well the keywords cover the feeds.
 - The zero-new-dots retirement rule counts duplicate-only re-runs: in the demonstration, three snapshot re-runs retired every original source even though the feeds were healthy, because a re-run of the same fixtures can never yield new dots. On live feeds with fresh content this is the intended signal; on repeated snapshot runs it retires sources quickly. The retirements are logged with their reason either way.
 - A retired model whose pattern later re-emerges is not resurrected; the pattern enters the registry again as a new model (this happened to the ChatGPT and OpenAI R1 models in Run D2, as M-005 and M-012, after M-001 and M-002 were retired in Run D1).
-- Promoted rules are single keywords mined from titles and summaries. "Promoted: openai" and "Promoted: build" are crude instruments: they code residual items at the lowest priority, they cannot steal items from human-written rules, and they are marked and versioned, but they are not a substitute for a human-written category.
+- Promoted rules are single keywords mined from titles and summaries. "Promoted: openai" and "Promoted: amazon" are crude instruments: they code residual items at the lowest priority, they cannot steal items from human-written rules, and they are marked and versioned, but they are not a substitute for a human-written category.
+- Verification is young by construction: a model needs three later runs with genuinely new dots to become verified_surviving (elapsed time alone never counts, since the 2026-12-06 definition tightening), and the demonstration sequence compresses its runs into a single day over fixed fixtures, so no model in the committed output is verified yet. The count is reported as 0 rather than rounded up.
 - Step estimates and model thresholds are static between adaptations. The planner re-plans on variance and the evolve step adapts thresholds one step per run, but neither learns continuously from past runs.
 - The baseline depends on what the feeds publish and retain. Feeds that truncate history limit backfill. Snapshot fixtures age immediately; they demonstrate the pipeline and the evolution mechanics, not the current state of the industry.
-- Direction coding is sparse by design (only 8 of 75 dots carry a direction) because most feed text does not state a direction a keyword rule can support.
+- Direction coding is sparse by design (only 8 of 73 dots carry a direction) because most feed text does not state a direction a keyword rule can support.
 
 ## Next steps
 
