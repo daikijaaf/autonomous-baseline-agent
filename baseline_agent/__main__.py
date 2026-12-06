@@ -4,6 +4,7 @@ Usage:
     python -m baseline_agent run --mode snapshot --deadline 2026-12-06T12:00:00Z
     python -m baseline_agent run --mode live --deadline 2026-12-06T12:00:00Z
     python -m baseline_agent run --mode snapshot --goal config/goal.json --output-dir /tmp/out
+    python -m baseline_agent docs
 
 There is no schedule. A run starts from a goal spec and an absolute
 deadline, given in the goal file or with --deadline.
@@ -25,9 +26,20 @@ def main(argv=None):
     run_parser.add_argument("--goal", default=None, help="Goal spec JSON (default: <project>/config/goal.json)")
     run_parser.add_argument("--deadline", default=None, help="Absolute deadline, ISO 8601 (overrides the goal file)")
     run_parser.add_argument("--output-dir", default=None, help="Output directory (default: <project>/output)")
+    sub.add_parser("docs", help="Regenerate the documentation set in docs/generated/ (same as: python generate_docs.py)")
     args = parser.parse_args(argv)
 
     project_root = Path(__file__).resolve().parent.parent
+
+    if args.command == "docs":
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("generate_docs", project_root / "generate_docs.py")
+        docs_module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(docs_module)
+        for path in docs_module.generate_docs(project_root=project_root):
+            print(path)
+        return 0
     output_dir = Path(args.output_dir) if args.output_dir else project_root / "output"
     goal_path = Path(args.goal) if args.goal else None
 

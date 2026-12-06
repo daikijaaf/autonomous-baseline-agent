@@ -503,4 +503,23 @@ def run_pipeline(mode, project_root, output_dir, goal_path=None, deadline=None):
         },
     )
     stats["gap_unmet"] = state.get("gap", {}).get("unmet_count", 0)
+
+    # Documentation hook: regenerate this project's documentation set
+    # (docs/generated/: BRD, PRD, SDD, TSD, TRACEABILITY) from the
+    # configuration, code, tests, and the state this run just wrote.
+    # Lazy import from the project root and fully guarded: documentation
+    # generation is best-effort and must never break a run.
+    try:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "generate_docs", project_root / "generate_docs.py"
+        )
+        if spec is not None and spec.loader is not None:
+            docs_module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(docs_module)
+            docs_module.generate_docs(project_root=project_root)
+    except Exception:
+        pass
+
     return stats
