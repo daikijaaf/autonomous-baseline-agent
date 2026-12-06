@@ -66,9 +66,30 @@
    ]
   },
   {
-   "definition": "Announcements of new or updated AI models and their availability.",
+   "definition": "Announcements of new or updated AI models and their availability. Generic announcement verbs (introducing, releasing) are not keywords on their own: they match only in a keyword group together with a model term, so product, programme, and documentation announcements that merely say 'introducing' are not classified as model releases.",
+   "keyword_groups": [
+    [
+     "introducing",
+     "model"
+    ],
+    [
+     "introducing",
+     "models"
+    ],
+    [
+     "introducing",
+     "gpt"
+    ],
+    [
+     "releasing",
+     "model"
+    ],
+    [
+     "releasing",
+     "models"
+    ]
+   ],
    "keywords": [
-    "introducing",
     "new model",
     "gpt-5",
     "gpt-4",
@@ -80,7 +101,6 @@
     "open weights",
     "open-weight",
     "model release",
-    "releasing",
     "now available in the api",
     "frontier model"
    ],
@@ -130,34 +150,12 @@
    "name": "Industry Analysis",
    "priority": 6,
    "sources": []
-  },
-  {
-   "definition": "Agent-promoted rule (2026-12-06): items mentioning 'openai' that no earlier rule classified. Promoted because 5 unclassified items mentioned it.",
-   "keywords": [
-    "openai"
-   ],
-   "name": "Promoted: openai",
-   "priority": 7,
-   "promoted_by": "agent",
-   "promoted_date": "2026-12-06",
-   "sources": []
-  },
-  {
-   "definition": "Agent-promoted rule (2026-12-06): items mentioning 'build' that no earlier rule classified. Promoted because 4 unclassified items mentioned it.",
-   "keywords": [
-    "build"
-   ],
-   "name": "Promoted: build",
-   "priority": 8,
-   "promoted_by": "agent",
-   "promoted_date": "2026-12-06",
-   "sources": []
   }
  ],
- "description": "Classification rules for the baseline, ruleset version 1. Rules are evaluated in ascending priority order; the first matching rule wins. A rule matches when any of its keywords appears in the item title or text, or when the item source is listed in its sources field. An item that matches no rule is never force-classified: it is written to Open Items with the reason 'No classification rule matched'. The only way this file changes at run time is the bounded rule promotion in the evolve step (see config/evolution.json): a promoted rule is marked promoted_by agent with its promotion date, and the ruleset version increments. All other changes are human commits.",
+ "description": "Classification rules for the baseline, ruleset version 1 (the initial state; also bundled as config/rules.initial.json, restorable with: python -m baseline_agent reset). Rules are evaluated in ascending priority order; the first matching rule wins. A rule matches when any of its keywords appears in the item title or text, when every keyword of one of its keyword_groups appears, or when the item source is listed in its sources field. An item that matches no rule is never force-classified: it is written to Open Items with the reason 'No classification rule matched'. The only way this file changes at run time is the bounded rule promotion in the evolve step (see config/evolution.json): a promoted rule is marked promoted_by agent with its promotion date, and the ruleset version increments. All other changes are human commits.",
  "match_fields": [
   "title",
   "text"
  ],
- "version": 3
+ "version": 1
 }
