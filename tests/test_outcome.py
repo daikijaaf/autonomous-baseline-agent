@@ -42,8 +42,25 @@ class VerificationStatusTest(unittest.TestCase):
     def test_verified_after_three_runs_with_new_dots(self):
         self.assertEqual(model.verification_status(_record(opportunities=3), "2026-12-06"), "verified_surviving")
 
-    def test_verified_after_fourteen_days(self):
-        self.assertEqual(model.verification_status(_record(opportunities=0), "2026-12-20"), "verified_surviving")
+    def test_elapsed_time_alone_never_verifies(self):
+        # Definition tightened 2026-12-06: a model registered 14 days
+        # ago (or far longer) with zero inspection opportunities stays
+        # unverified. Time passing without new dots gives the falsifier
+        # nothing to be checked against, so it must never promote a
+        # model to verified_surviving on its own.
+        record = _record(opportunities=0, first_seen="2026-12-06")
+        self.assertEqual(model.verification_status(record, "2026-12-20"), "unverified")
+        self.assertEqual(model.verification_status(record, "2027-12-06"), "unverified")
+        counts = model.verification_counts([record], "2027-12-06")
+        self.assertEqual(counts["verified_surviving"], 0)
+        self.assertEqual(counts["unverified"], 1)
+
+    def test_elapsed_time_does_not_substitute_for_missing_inspection(self):
+        # Even with some inspection opportunities, elapsed time cannot
+        # make up the remainder: 2 opportunities stay unverified no
+        # matter how much time passes.
+        record = _record(opportunities=2, first_seen="2026-12-06")
+        self.assertEqual(model.verification_status(record, "2027-12-06"), "unverified")
 
     def test_weakened_and_retired_follow_registry_status(self):
         self.assertEqual(model.verification_status(_record(status="weakened", opportunities=9), "2026-12-06"), "weakened")
