@@ -1,0 +1,58 @@
+name: Goal Run
+
+# There is no schedule in this repository. A run starts only when a
+# human launches it with a goal deadline, here or from the CLI.
+on:
+  workflow_dispatch:
+    inputs:
+      deadline:
+        description: "Absolute deadline for the goal run (ISO 8601, UTC)"
+        required: true
+        type: string
+      mode:
+        description: "Collection mode"
+        required: true
+        default: "live"
+        type: choice
+        options:
+          - live
+          - snapshot
+      max_items:
+        description: "Optional override for max items per run (blank keeps the goal spec value)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  goal-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run the baseline agent toward the deadline
+        run: |
+          GOAL_ARG=""
+          if [ -n "${{ inputs.max_items }}" ]; then
+            python3 -c "import json, pathlib; g = json.loads(pathlib.Path('config/goal.json').read_text()); g['constraints']['max_items_per_run'] = int('${{ inputs.max_items }}'); pathlib.Path('/tmp/goal.json').write_text(json.dumps(g))"
+            GOAL_ARG="--goal /tmp/goal.json"
+          fi
+          python -m baseline_agent run --mode "${{ inputs.mode }}" $GOAL_ARG --deadline "${{ inputs.deadline }}"
+      - name: Commit updated baseline
+        run: |
+          git config user.name "baseline-agent"
+          git config user.email "baseline-agent@users.noreply.github.com"
+          git add output/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Goal run: baseline update"
+            git push
+          fi
