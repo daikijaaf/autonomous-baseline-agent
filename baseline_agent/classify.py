@@ -2,8 +2,12 @@
 
 Classification is deliberately simple and auditable: rules from
 config/rules.json are evaluated in ascending priority order and the
-first match wins. An item that matches no rule returns None and is
-recorded as an open item by the caller. The classifier never guesses.
+first match wins. A rule matches on any single keyword, on a keyword
+group (every keyword in the group must appear, which is how generic
+announcement verbs such as "introducing" are kept from classifying an
+item on their own), or on the item's source. An item that matches no
+rule returns None and is recorded as an open item by the caller. The
+classifier never guesses.
 """
 
 import re
@@ -21,6 +25,9 @@ def classify(item, rules):
             return rule["name"]
         for keyword in rule["keywords"]:
             if _matches(keyword, haystack):
+                return rule["name"]
+        for group in rule.get("keyword_groups", []):
+            if all(_matches(keyword, haystack) for keyword in group):
                 return rule["name"]
     return None
 
