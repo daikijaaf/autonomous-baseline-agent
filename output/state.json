@@ -869,7 +869,7 @@
    "url": "https://deepmind.google/blog/gemini-4-carbon-is-now-available"
   },
   {
-   "category": "Model Release",
+   "category": "Product and Platform",
    "claim_type": "announcement",
    "date": "2026-11-10",
    "direction": "uncoded",
@@ -1253,7 +1253,7 @@
    "url": "https://aws.amazon.com/blogs/machine-learning/meta-ads-is-now-available-in-aws-quick"
   },
   {
-   "category": "Model Release",
+   "category": "Product and Platform",
    "claim_type": "announcement",
    "date": "2026-11-21",
    "direction": "uncoded",
@@ -1289,7 +1289,7 @@
    "url": "https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill"
   },
   {
-   "category": "Model Release",
+   "category": "Product and Platform",
    "claim_type": "announcement",
    "date": "2026-11-20",
    "direction": "uncoded",
@@ -1304,41 +1304,6 @@
    "summary": "Amazon SageMaker HyperPod now offers managed cluster extensions for observability and user management, bringing declarative, API- and console-driven configuration to the software running on Slurm cluster nodes.",
    "title": "Introducing managed cluster extensions for observability and user management in Amazon SageMaker HyperPod Slurm",
    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm"
-  },
-  {
-   "category": "Model Release",
-   "claim_type": "announcement",
-   "date": "2026-11-20",
-   "direction": "uncoded",
-   "entities": [
-    "Amazon"
-   ],
-   "keywords": [
-    "inference"
-   ],
-   "source": "AWS Machine Learning Blog",
-   "status": "Classified",
-   "summary": "Amazon SageMaker HyperPod introduces the Global Inference Gateway, one managed endpoint that routes inference requests across your HyperPod clusters in one Region or across Regions.",
-   "title": "Introducing Amazon SageMaker HyperPod Global Inference Gateway: One endpoint across Regions and clusters",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-sagemaker-hyperpod-global-inference-gateway-one-endpoint-across-regions-and-clusters"
-  },
-  {
-   "category": "Model Release",
-   "claim_type": "result",
-   "date": "2026-11-20",
-   "direction": "uncoded",
-   "entities": [
-    "Amazon"
-   ],
-   "keywords": [
-    "training",
-    "gpu"
-   ],
-   "source": "AWS Machine Learning Blog",
-   "status": "Classified",
-   "summary": "Amazon SageMaker HyperPod now offers enhanced observability to help you diagnose GPU training issues faster.",
-   "title": "Introducing enhanced infrastructure observability in Amazon SageMaker HyperPod",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-enhanced-observability-in-amazon-sagemaker-hyperpod-to-diagnose-gpu-training-issues"
   },
   {
    "category": "Product and Platform",
@@ -1443,7 +1408,7 @@
   {
    "added": 44,
    "connections": 61,
-   "deadline": "2026-12-06T03:54:16+00:00",
+   "deadline": "2026-12-06T07:30:42+00:00",
    "duplicates_skipped": 0,
    "failures": 0,
    "fetched": 2431,
@@ -1455,15 +1420,15 @@
    "models": 2,
    "on_time": "Yes",
    "open_items_raised": 16,
-   "plan_vs_actual": "collect: est 120s, actual 0.1s; extra_sources: est 90s, actual 0.0s; classify: est 30s, actual 0.2s; enrich: est 60s, actual 0.0s; quant: est 15s, actual 0.0s; qual: est 15s, actual 0.0s; connect: est 20s, actual 0.0s; model: est 20s, actual 0.0s; evolve: est 10s, actual 0.0s; write: est 20s, actual 0.0s",
+   "plan_vs_actual": "collect: est 120s, actual 0.0s; extra_sources: est 90s, actual 0.0s; classify: est 30s, actual 0.1s; enrich: est 60s, actual 0.0s; quant: est 15s, actual 0.0s; qual: est 15s, actual 0.0s; connect: est 20s, actual 0.0s; model: est 20s, actual 0.0s; evolve: est 10s, actual 0.0s; write: est 20s, actual 0.0s",
    "steps_dropped": "",
    "stop_reason": "Run item budget reached (60 items).",
-   "timestamp": "2026-12-06T02:54:17+00:00"
+   "timestamp": "2026-12-06T06:30:43+00:00"
   },
   {
    "added": 0,
    "connections": 61,
-   "deadline": "2026-12-06T03:54:17+00:00",
+   "deadline": "2026-12-06T07:30:43+00:00",
    "duplicates_skipped": 60,
    "failures": 0,
    "fetched": 1503,
@@ -1478,12 +1443,12 @@
    "plan_vs_actual": "collect: est 120s, actual 0.0s; extra_sources: est 90s, actual 0.0s; classify: est 30s, actual 0.0s; enrich: est 60s, actual 0.0s; quant: est 15s, actual 0.0s; qual: est 15s, actual 0.0s; connect: est 20s, actual 0.0s; model: est 20s, actual 0.0s; evolve: est 10s, actual 0.0s; write: est 20s, actual 0.0s",
    "steps_dropped": "",
    "stop_reason": "Run item budget reached (60 items).",
-   "timestamp": "2026-12-06T02:54:18+00:00"
+   "timestamp": "2026-12-06T06:30:43+00:00"
   },
   {
    "added": 0,
    "connections": 61,
-   "deadline": "2026-12-06T03:00:18+00:00",
+   "deadline": "2026-12-06T06:36:43+00:00",
    "duplicates_skipped": 60,
    "failures": 0,
    "fetched": 1503,
@@ -1498,12 +1463,12 @@
    "plan_vs_actual": "collect: est 120s, actual 0.1s; extra_sources: DROPPED; classify: est 30s, actual 0.0s; enrich: DROPPED; quant: est 15s, actual 0.0s; qual: est 15s, actual 0.0s; connect: est 20s, actual 0.0s; model: est 20s, actual 0.0s; evolve: est 10s, actual 0.0s; write: est 20s, actual 0.0s",
    "steps_dropped": "enrich, extra_sources",
    "stop_reason": "Run item budget reached (60 items).",
-   "timestamp": "2026-12-06T02:54:18+00:00"
+   "timestamp": "2026-12-06T06:30:44+00:00"
   },
   {
    "added": 0,
    "connections": 61,
-   "deadline": "2026-12-06T02:56:19+00:00",
+   "deadline": "2026-12-06T06:32:44+00:00",
    "duplicates_skipped": 0,
    "failures": 0,
    "fetched": 0,
@@ -1517,13 +1482,13 @@
    "open_items_raised": 1,
    "plan_vs_actual": "collect: NOT RUN; extra_sources: NOT RUN; classify: NOT RUN; enrich: NOT RUN; quant: NOT RUN; qual: NOT RUN; connect: NOT RUN; model: NOT RUN; evolve: NOT RUN; write: est 20s, actual 0.0s",
    "steps_dropped": "enrich, extra_sources",
-   "stop_reason": "Goal infeasible: required steps need 310s including buffer, but only 120s remain before the deadline.",
-   "timestamp": "2026-12-06T02:54:19+00:00"
+   "stop_reason": "Goal infeasible: required steps need 310s including buffer, but only 119s remain before the deadline.",
+   "timestamp": "2026-12-06T06:30:44+00:00"
   },
   {
    "added": 0,
    "connections": 61,
-   "deadline": "2026-12-06T03:54:42+00:00",
+   "deadline": "2026-12-06T07:30:45+00:00",
    "duplicates_skipped": 60,
    "failures": 0,
    "fetched": 2411,
@@ -1535,51 +1500,71 @@
    "models": 2,
    "on_time": "Yes",
    "open_items_raised": 0,
-   "plan_vs_actual": "collect: est 120s, actual 0.1s; extra_sources: est 90s, actual 0.0s; classify: est 30s, actual 0.0s; enrich: est 60s, actual 0.0s; quant: est 15s, actual 0.0s; qual: est 15s, actual 0.0s; connect: est 20s, actual 0.0s; model: est 20s, actual 0.0s; evolve: est 10s, actual 0.0s; write: est 20s, actual 0.0s",
+   "plan_vs_actual": "collect: est 120s, actual 0.0s; extra_sources: est 90s, actual 0.0s; classify: est 30s, actual 0.0s; enrich: est 60s, actual 0.0s; quant: est 15s, actual 0.0s; qual: est 15s, actual 0.0s; connect: est 20s, actual 0.0s; model: est 20s, actual 0.0s; evolve: est 10s, actual 0.0s; write: est 20s, actual 0.0s",
    "steps_dropped": "",
    "stop_reason": "Run item budget reached (60 items).",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
-   "added": 31,
+   "added": 29,
    "connections": 126,
-   "deadline": "2026-12-06T03:54:43+00:00",
+   "deadline": "2026-12-06T07:30:45+00:00",
    "duplicates_skipped": 0,
    "failures": 0,
    "fetched": 962,
    "gap_detail": "Unmet: min_dots, min_dots_per_category, max_uncoded_share_percent, min_connections",
    "gap_unmet": 4,
    "goal": "Evolution demonstration: maintain the AI industry baseline against a tight targe",
-   "metrics_summary": "Dots 75; window 2026-05-08 to 2026-12-06; top category Research Paper 26.7%; uncoded 28 (37.3%) 24 model pattern(s) met a generation threshold this run; 24 active in the registry.",
+   "metrics_summary": "Dots 73; window 2026-05-08 to 2026-12-06; top category Research Paper 27.4%; uncoded 28 (38.4%) 24 model pattern(s) met a generation threshold this run; 24 active in the registry.",
    "mode": "snapshot",
    "models": 26,
    "on_time": "Yes",
-   "open_items_raised": 28,
+   "open_items_raised": 30,
    "plan_vs_actual": "collect: est 120s, actual 0.0s; extra_sources: est 90s, actual 0.0s; classify: est 30s, actual 0.6s; enrich: est 60s, actual 0.0s; quant: est 15s, actual 0.1s; qual: est 15s, actual 0.0s; connect: est 20s, actual 0.0s; model: est 20s, actual 0.0s; evolve: est 10s, actual 0.0s; write: est 20s, actual 0.1s",
    "steps_dropped": "",
    "stop_reason": "",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
+  },
+  {
+   "added": 0,
+   "connections": 126,
+   "deadline": "2026-12-06T07:31:34+00:00",
+   "duplicates_skipped": 25,
+   "failures": 0,
+   "fetched": 928,
+   "gap_detail": "All target conditions met",
+   "gap_unmet": 0,
+   "goal": "Maintain a structured baseline of public AI industry developments in a fixed wor",
+   "metrics_summary": "Dots 73; window 2026-05-08 to 2026-12-06; top category Research Paper 27.4%; uncoded 28 (38.4%) 22 model pattern(s) met a generation threshold this run; 24 active in the registry.",
+   "mode": "live",
+   "models": 26,
+   "on_time": "Yes",
+   "open_items_raised": 0,
+   "plan_vs_actual": "collect: est 120s, actual 0.0s; extra_sources: est 90s, actual 1.0s; classify: est 30s, actual 0.0s; enrich: est 60s, actual 0.0s; quant: est 15s, actual 0.1s; qual: est 15s, actual 0.0s; connect: est 20s, actual 0.0s; model: est 20s, actual 0.0s; evolve: est 10s, actual 0.0s; write: est 20s, actual 0.1s",
+   "steps_dropped": "",
+   "stop_reason": "",
+   "timestamp": "2026-12-06T06:31:36+00:00"
   }
  ],
  "connections": [
   {
    "basis": "Shared entity: Amazon",
    "connection_id": "CE-001",
-   "detail": "8 dots mention Amazon, across categories: Industry Analysis, Model Release, Policy and Safety, Product and Platform",
+   "detail": "6 dots mention Amazon, across categories: Industry Analysis, Model Release, Policy and Safety, Product and Platform",
    "dot_a": "https://bair.berkeley.edu/blog/2026/07/01/grads-2026",
    "dot_b": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-inference-2026-launches-in-review-part-2",
-   "dots": "https://bair.berkeley.edu/blog/2026/07/01/grads-2026; https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-inference-2026-launches-in-review-part-2; https://aws.amazon.com/blogs/machine-learning/introducing-amazon-sagemaker-hyperpod-global-inference-gateway-one-endpoint-across-regions-and-clusters; https://aws.amazon.com/blogs/machine-learning/introducing-enhanced-observability-in-amazon-sagemaker-hyperpod-to-diagnose-gpu-training-issues; https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm; https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill; https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls; https://openai.com/index/joint-statement-post-quantum-cryptography",
-   "strength": 8,
+   "dots": "https://bair.berkeley.edu/blog/2026/07/01/grads-2026; https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-inference-2026-launches-in-review-part-2; https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm; https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill; https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls; https://openai.com/index/joint-statement-post-quantum-cryptography",
+   "strength": 6,
    "type": "shared_entity"
   },
   {
    "basis": "Entity over time: Amazon",
    "connection_id": "CT-002",
-   "detail": "Amazon appears in 8 dots from 2026-07-01 to 2026-12-02, a span of 154 days",
+   "detail": "Amazon appears in 6 dots from 2026-07-01 to 2026-12-02, a span of 154 days",
    "dot_a": "https://bair.berkeley.edu/blog/2026/07/01/grads-2026",
    "dot_b": "https://openai.com/index/joint-statement-post-quantum-cryptography",
-   "dots": "https://bair.berkeley.edu/blog/2026/07/01/grads-2026; https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-inference-2026-launches-in-review-part-2; https://aws.amazon.com/blogs/machine-learning/introducing-amazon-sagemaker-hyperpod-global-inference-gateway-one-endpoint-across-regions-and-clusters; https://aws.amazon.com/blogs/machine-learning/introducing-enhanced-observability-in-amazon-sagemaker-hyperpod-to-diagnose-gpu-training-issues; https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm; https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill; https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls; https://openai.com/index/joint-statement-post-quantum-cryptography",
-   "strength": 8,
+   "dots": "https://bair.berkeley.edu/blog/2026/07/01/grads-2026; https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-inference-2026-launches-in-review-part-2; https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm; https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill; https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls; https://openai.com/index/joint-statement-post-quantum-cryptography",
+   "strength": 6,
    "type": "thread"
   },
   {
@@ -1745,7 +1730,7 @@
   {
    "basis": "Shared entity: Meta",
    "connection_id": "CE-019",
-   "detail": "7 dots mention Meta, across categories: Industry Analysis, Model Release, Policy and Safety, Product and Platform, Research Paper",
+   "detail": "7 dots mention Meta, across categories: Industry Analysis, Policy and Safety, Product and Platform, Research Paper",
    "dot_a": "https://bair.berkeley.edu/blog/2026/07/01/grads-2026",
    "dot_b": "https://bair.berkeley.edu/blog/2026/07/26/abbel",
    "dots": "https://bair.berkeley.edu/blog/2026/07/01/grads-2026; https://bair.berkeley.edu/blog/2026/07/26/abbel; https://bair.berkeley.edu/blog/2026/11/09/bair-at-corl-2026; https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together; https://aws.amazon.com/blogs/machine-learning/meta-ads-is-now-available-in-aws-quick; https://openai.com/index/joint-statement-post-quantum-cryptography; https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026",
@@ -2830,7 +2815,7 @@
    "detail": "Model M-001 (R1 entity_convergence: ChatGPT) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:17+00:00"
+   "timestamp": "2026-12-06T06:30:43+00:00"
   },
   {
    "after": "active",
@@ -2838,7 +2823,7 @@
    "detail": "Model M-002 (R1 entity_convergence: OpenAI) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:17+00:00"
+   "timestamp": "2026-12-06T06:30:43+00:00"
   },
   {
    "after": "ruleset version 2",
@@ -2846,7 +2831,7 @@
    "detail": "Rule 'Promoted: openai' added to config/rules.json (ruleset version 2); it would code 5 of 16 unclassified items",
    "kind": "rule promoted",
    "reason": "Unclassified share this run was 26.7% (16 of 60 processed), above the 20.0% promotion threshold",
-   "timestamp": "2026-12-06T02:54:17+00:00"
+   "timestamp": "2026-12-06T06:30:43+00:00"
   },
   {
    "after": "contracted form",
@@ -2854,7 +2839,7 @@
    "detail": "Collection contracted for this run: goal-required sources only, standard max_items",
    "kind": "form changed",
    "reason": "Stored gap is closed (0 unmet conditions)",
-   "timestamp": "2026-12-06T02:54:18+00:00"
+   "timestamp": "2026-12-06T06:30:43+00:00"
   },
   {
    "after": "4.0",
@@ -2862,7 +2847,7 @@
    "detail": "R2 min_rise_points lowered from 5.0 to 4.0",
    "kind": "threshold adjusted",
    "reason": "R2 category_share_rise produced zero models in 2 consecutive runs; one step toward the floor of 2.0",
-   "timestamp": "2026-12-06T02:54:18+00:00"
+   "timestamp": "2026-12-06T06:30:43+00:00"
   },
   {
    "after": "23",
@@ -2870,7 +2855,7 @@
    "detail": "R3 min_span_days lowered from 30 to 23",
    "kind": "threshold adjusted",
    "reason": "R3 long_thread produced zero models in 2 consecutive runs; one step toward the floor of 14",
-   "timestamp": "2026-12-06T02:54:18+00:00"
+   "timestamp": "2026-12-06T06:30:43+00:00"
   },
   {
    "after": "contracted form",
@@ -2878,7 +2863,7 @@
    "detail": "Collection contracted for this run: goal-required sources only, standard max_items",
    "kind": "form changed",
    "reason": "Stored gap is closed (0 unmet conditions)",
-   "timestamp": "2026-12-06T02:54:18+00:00"
+   "timestamp": "2026-12-06T06:30:44+00:00"
   },
   {
    "after": "weakened",
@@ -2886,7 +2871,7 @@
    "detail": "Model M-001 (R1 entity_convergence: ChatGPT) weakened",
    "kind": "model weakened",
    "reason": "Falsifier condition met: No new dots for ChatGPT in the last 2 runs",
-   "timestamp": "2026-12-06T02:54:18+00:00"
+   "timestamp": "2026-12-06T06:30:44+00:00"
   },
   {
    "after": "weakened",
@@ -2894,7 +2879,7 @@
    "detail": "Model M-002 (R1 entity_convergence: OpenAI) weakened",
    "kind": "model weakened",
    "reason": "Falsifier condition met: No new dots for OpenAI in the last 2 runs",
-   "timestamp": "2026-12-06T02:54:18+00:00"
+   "timestamp": "2026-12-06T06:30:44+00:00"
   },
   {
    "after": "retired",
@@ -2902,7 +2887,7 @@
    "detail": "Source google_ai_blog retired",
    "kind": "source retired",
    "reason": "Yielded zero new dots in 3 consecutive runs (limit 3)",
-   "timestamp": "2026-12-06T02:54:18+00:00"
+   "timestamp": "2026-12-06T06:30:44+00:00"
   },
   {
    "after": "retired",
@@ -2910,7 +2895,7 @@
    "detail": "Model M-001 (R1 entity_convergence: ChatGPT) retired",
    "kind": "model retired",
    "reason": "Falsifier condition met again on a later run: No new dots for ChatGPT in the last 3 runs",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "after": "retired",
@@ -2918,7 +2903,7 @@
    "detail": "Model M-002 (R1 entity_convergence: OpenAI) retired",
    "kind": "model retired",
    "reason": "Falsifier condition met again on a later run: No new dots for OpenAI in the last 3 runs",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "after": "3.0",
@@ -2926,7 +2911,7 @@
    "detail": "R2 min_rise_points lowered from 4.0 to 3.0",
    "kind": "threshold adjusted",
    "reason": "R2 category_share_rise produced zero models in 2 consecutive runs; one step toward the floor of 2.0",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "after": "16",
@@ -2934,7 +2919,7 @@
    "detail": "R3 min_span_days lowered from 23 to 16",
    "kind": "threshold adjusted",
    "reason": "R3 long_thread produced zero models in 2 consecutive runs; one step toward the floor of 14",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "after": "retired",
@@ -2942,7 +2927,7 @@
    "detail": "Source arxiv_cs_ai retired",
    "kind": "source retired",
    "reason": "Yielded zero new dots in 3 consecutive runs (limit 3)",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "after": "retired",
@@ -2950,7 +2935,7 @@
    "detail": "Source hackernews retired",
    "kind": "source retired",
    "reason": "Yielded zero new dots in 3 consecutive runs (limit 3)",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "after": "retired",
@@ -2958,7 +2943,7 @@
    "detail": "Source openai_blog retired",
    "kind": "source retired",
    "reason": "Yielded zero new dots in 3 consecutive runs (limit 3)",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "after": "active",
@@ -2966,7 +2951,7 @@
    "detail": "Reserve source deepmind_blog activated",
    "kind": "source activated",
    "reason": "Stored gap is large: 6 target conditions unmet (threshold 3); unmet: min_dots, min_dots_per_category, max_uncoded_share_percent, min_connections, min_models, min_distinct_sources",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "after": "active",
@@ -2974,7 +2959,7 @@
    "detail": "Reserve source bair_blog activated",
    "kind": "source activated",
    "reason": "Stored gap is large: 6 target conditions unmet (threshold 3); unmet: min_dots, min_dots_per_category, max_uncoded_share_percent, min_connections, min_models, min_distinct_sources",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "after": "active",
@@ -2982,7 +2967,7 @@
    "detail": "Reserve source aws_ml_blog activated",
    "kind": "source activated",
    "reason": "Stored gap is large: 6 target conditions unmet (threshold 3); unmet: min_dots, min_dots_per_category, max_uncoded_share_percent, min_connections, min_models, min_distinct_sources",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "after": "max_items 120",
@@ -2990,7 +2975,7 @@
    "detail": "Collection expanded for this run: max_items 120, 3 reserve source(s) activated",
    "kind": "form changed",
    "reason": "Stored gap is large",
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "after": "active",
@@ -2998,7 +2983,7 @@
    "detail": "Model M-003 (R1 entity_convergence: Amazon) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3006,7 +2991,7 @@
    "detail": "Model M-004 (R1 entity_convergence: Anthropic) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3014,7 +2999,7 @@
    "detail": "Model M-005 (R1 entity_convergence: ChatGPT) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3022,7 +3007,7 @@
    "detail": "Model M-006 (R1 entity_convergence: Claude) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3030,7 +3015,7 @@
    "detail": "Model M-007 (R1 entity_convergence: DeepSeek) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3038,7 +3023,7 @@
    "detail": "Model M-008 (R1 entity_convergence: Gemini) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3046,7 +3031,7 @@
    "detail": "Model M-009 (R1 entity_convergence: Google) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3054,7 +3039,7 @@
    "detail": "Model M-010 (R1 entity_convergence: Meta) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3062,7 +3047,7 @@
    "detail": "Model M-011 (R1 entity_convergence: NVIDIA) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3070,7 +3055,7 @@
    "detail": "Model M-012 (R1 entity_convergence: OpenAI) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3078,7 +3063,7 @@
    "detail": "Model M-013 (R2 category_share_rise: Model Release) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3086,7 +3071,7 @@
    "detail": "Model M-014 (R2 category_share_rise: Product and Platform) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3094,7 +3079,7 @@
    "detail": "Model M-015 (R3 long_thread: Amazon) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3102,7 +3087,7 @@
    "detail": "Model M-016 (R3 long_thread: Anthropic) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3110,7 +3095,7 @@
    "detail": "Model M-017 (R3 long_thread: Apple) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3118,7 +3103,7 @@
    "detail": "Model M-018 (R3 long_thread: Claude) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3126,7 +3111,7 @@
    "detail": "Model M-019 (R3 long_thread: DeepSeek) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3134,7 +3119,7 @@
    "detail": "Model M-020 (R3 long_thread: Gemini) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3142,7 +3127,7 @@
    "detail": "Model M-021 (R3 long_thread: Google) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3150,7 +3135,7 @@
    "detail": "Model M-022 (R3 long_thread: Hugging Face) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3158,7 +3143,7 @@
    "detail": "Model M-023 (R3 long_thread: Meta) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3166,7 +3151,7 @@
    "detail": "Model M-024 (R3 long_thread: Mistral) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3174,7 +3159,7 @@
    "detail": "Model M-025 (R3 long_thread: NVIDIA) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "active",
@@ -3182,77 +3167,80 @@
    "detail": "Model M-026 (R3 long_thread: OpenAI) entered the registry as active",
    "kind": "model added",
    "reason": "The pattern met its generation threshold this run",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
   },
   {
    "after": "ruleset version 3",
    "before": "ruleset version 2",
-   "detail": "Rule 'Promoted: build' added to config/rules.json (ruleset version 3); it would code 4 of 44 unclassified items",
+   "detail": "Rule 'Promoted: amazon' added to config/rules.json (ruleset version 3); it would code 4 of 46 unclassified items",
    "kind": "rule promoted",
-   "reason": "Unclassified share this run was 47.5% (28 of 59 processed), above the 20.0% promotion threshold",
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "reason": "Unclassified share this run was 50.8% (30 of 59 processed), above the 20.0% promotion threshold",
+   "timestamp": "2026-12-06T06:30:46+00:00"
+  },
+  {
+   "after": "max_items 120",
+   "before": "max_items 60",
+   "detail": "Collection expanded for this run: max_items 120, 0 reserve source(s) activated",
+   "kind": "form changed",
+   "reason": "Stored gap is large",
+   "timestamp": "2026-12-06T06:31:34+00:00"
   }
  ],
  "gap": {
   "conditions": {
    "max_uncoded_share_percent": {
-    "current": 37.3,
-    "met": false,
-    "target": 10.0
+    "current": 38.4,
+    "met": true,
+    "target": 40.0
    },
    "min_connections": {
     "current": 126,
-    "met": false,
-    "target": 150
+    "met": true,
+    "target": 10
    },
    "min_distinct_sources": {
     "current": 7,
     "met": true,
-    "target": 5
+    "target": 3
    },
    "min_dots": {
-    "current": 75,
-    "met": false,
-    "target": 200
+    "current": 73,
+    "met": true,
+    "target": 40
    },
    "min_dots_per_category": {
     "current": 3,
-    "met": false,
-    "target": 20
+    "met": true,
+    "target": 3
    },
    "min_models": {
     "current": 24,
     "met": true,
-    "target": 5
+    "target": 1
    }
   },
-  "unmet": [
-   "min_dots",
-   "min_dots_per_category",
-   "max_uncoded_share_percent",
-   "min_connections"
-  ],
-  "unmet_count": 4
+  "unmet": [],
+  "unmet_count": 0
  },
  "metrics": {
   "category_counts": {
    "Business and Funding": 3,
    "Industry Analysis": 4,
-   "Model Release": 15,
+   "Model Release": 10,
    "Policy and Safety": 18,
-   "Product and Platform": 15,
+   "Product and Platform": 18,
    "Research Paper": 20
   },
   "category_shares": {
-   "Business and Funding": 4.0,
-   "Industry Analysis": 5.3,
-   "Model Release": 20.0,
-   "Policy and Safety": 24.0,
-   "Product and Platform": 20.0,
-   "Research Paper": 26.7
+   "Business and Funding": 4.1,
+   "Industry Analysis": 5.5,
+   "Model Release": 13.7,
+   "Policy and Safety": 24.7,
+   "Product and Platform": 24.7,
+   "Research Paper": 27.4
   },
   "claim_type_counts": {
-   "announcement": 17,
+   "announcement": 15,
    "case_study": 9,
    "funding_event": 2,
    "policy_move": 7,
@@ -3263,27 +3251,27 @@
   "date_to": "2026-12-06",
   "deltas": {
    "category_share_points": {
-    "Business and Funding": -2.8,
-    "Industry Analysis": -3.8,
-    "Model Release": 13.2,
-    "Policy and Safety": -3.3,
-    "Product and Platform": 4.1,
-    "Research Paper": -7.4
+    "Business and Funding": 0.0,
+    "Industry Analysis": 0.0,
+    "Model Release": 0.0,
+    "Policy and Safety": 0.0,
+    "Product and Platform": 0.0,
+    "Research Paper": 0.0
    },
    "previous_category_shares": {
-    "Business and Funding": 6.8,
-    "Industry Analysis": 9.1,
-    "Model Release": 6.8,
-    "Policy and Safety": 27.3,
-    "Product and Platform": 15.9,
-    "Research Paper": 34.1
+    "Business and Funding": 4.1,
+    "Industry Analysis": 5.5,
+    "Model Release": 13.7,
+    "Policy and Safety": 24.7,
+    "Product and Platform": 24.7,
+    "Research Paper": 27.4
    },
-   "total_dots_change": 31
+   "total_dots_change": 0
   },
   "direction_counts": {
    "expansion": 7,
    "restriction": 1,
-   "uncoded": 67
+   "uncoded": 65
   },
   "keyword_frequency": {
    "agent": 7,
@@ -3292,18 +3280,18 @@
    "code": 3,
    "coding": 4,
    "enterprise": 3,
-   "gpu": 4,
-   "inference": 4,
+   "gpu": 3,
+   "inference": 3,
    "model": 6,
    "models": 14,
    "policy": 2,
    "reasoning": 3,
    "research": 4,
    "robot": 2,
-   "training": 4
+   "training": 3
   },
   "source_counts": {
-   "AWS Machine Learning Blog": 9,
+   "AWS Machine Learning Blog": 7,
    "BAIR Blog": 10,
    "DeepMind Blog": 7,
    "Hacker News": 5,
@@ -3311,9 +3299,9 @@
    "OpenAI News": 14,
    "arXiv cs.AI": 25
   },
-  "total_dots": 75,
+  "total_dots": 73,
   "uncoded_count": 28,
-  "uncoded_share": 37.3,
+  "uncoded_share": 38.4,
   "velocity_per_week": {
    "2026-W19": 1,
    "2026-W27": 1,
@@ -3321,7 +3309,7 @@
    "2026-W30": 1,
    "2026-W31": 1,
    "2026-W46": 4,
-   "2026-W47": 12,
+   "2026-W47": 10,
    "2026-W48": 7,
    "2026-W49": 47
   }
@@ -3391,7 +3379,7 @@
      "2026-W49": 42
     }
    },
-   "timestamp": "2026-12-06T02:54:17+00:00"
+   "timestamp": "2026-12-06T06:30:43+00:00"
   },
   {
    "metrics": {
@@ -3475,7 +3463,7 @@
      "2026-W49": 42
     }
    },
-   "timestamp": "2026-12-06T02:54:18+00:00"
+   "timestamp": "2026-12-06T06:30:43+00:00"
   },
   {
    "metrics": {
@@ -3559,7 +3547,7 @@
      "2026-W49": 42
     }
    },
-   "timestamp": "2026-12-06T02:54:18+00:00"
+   "timestamp": "2026-12-06T06:30:44+00:00"
   },
   {
    "metrics": {
@@ -3643,28 +3631,28 @@
      "2026-W49": 42
     }
    },
-   "timestamp": "2026-12-06T02:54:43+00:00"
+   "timestamp": "2026-12-06T06:30:45+00:00"
   },
   {
    "metrics": {
     "category_counts": {
      "Business and Funding": 3,
      "Industry Analysis": 4,
-     "Model Release": 15,
+     "Model Release": 10,
      "Policy and Safety": 18,
-     "Product and Platform": 15,
+     "Product and Platform": 18,
      "Research Paper": 20
     },
     "category_shares": {
-     "Business and Funding": 4.0,
-     "Industry Analysis": 5.3,
-     "Model Release": 20.0,
-     "Policy and Safety": 24.0,
-     "Product and Platform": 20.0,
-     "Research Paper": 26.7
+     "Business and Funding": 4.1,
+     "Industry Analysis": 5.5,
+     "Model Release": 13.7,
+     "Policy and Safety": 24.7,
+     "Product and Platform": 24.7,
+     "Research Paper": 27.4
     },
     "claim_type_counts": {
-     "announcement": 17,
+     "announcement": 15,
      "case_study": 9,
      "funding_event": 2,
      "policy_move": 7,
@@ -3675,12 +3663,12 @@
     "date_to": "2026-12-06",
     "deltas": {
      "category_share_points": {
-      "Business and Funding": -2.8,
-      "Industry Analysis": -3.8,
-      "Model Release": 13.2,
-      "Policy and Safety": -3.3,
-      "Product and Platform": 4.1,
-      "Research Paper": -7.4
+      "Business and Funding": -2.7,
+      "Industry Analysis": -3.6,
+      "Model Release": 6.9,
+      "Policy and Safety": -2.6,
+      "Product and Platform": 8.8,
+      "Research Paper": -6.7
      },
      "previous_category_shares": {
       "Business and Funding": 6.8,
@@ -3690,12 +3678,12 @@
       "Product and Platform": 15.9,
       "Research Paper": 34.1
      },
-     "total_dots_change": 31
+     "total_dots_change": 29
     },
     "direction_counts": {
      "expansion": 7,
      "restriction": 1,
-     "uncoded": 67
+     "uncoded": 65
     },
     "keyword_frequency": {
      "agent": 7,
@@ -3704,18 +3692,18 @@
      "code": 3,
      "coding": 4,
      "enterprise": 3,
-     "gpu": 4,
-     "inference": 4,
+     "gpu": 3,
+     "inference": 3,
      "model": 6,
      "models": 14,
      "policy": 2,
      "reasoning": 3,
      "research": 4,
      "robot": 2,
-     "training": 4
+     "training": 3
     },
     "source_counts": {
-     "AWS Machine Learning Blog": 9,
+     "AWS Machine Learning Blog": 7,
      "BAIR Blog": 10,
      "DeepMind Blog": 7,
      "Hacker News": 5,
@@ -3723,9 +3711,9 @@
      "OpenAI News": 14,
      "arXiv cs.AI": 25
     },
-    "total_dots": 75,
+    "total_dots": 73,
     "uncoded_count": 28,
-    "uncoded_share": 37.3,
+    "uncoded_share": 38.4,
     "velocity_per_week": {
      "2026-W19": 1,
      "2026-W27": 1,
@@ -3733,15 +3721,110 @@
      "2026-W30": 1,
      "2026-W31": 1,
      "2026-W46": 4,
-     "2026-W47": 12,
+     "2026-W47": 10,
      "2026-W48": 7,
      "2026-W49": 47
     }
    },
-   "timestamp": "2026-12-06T02:54:44+00:00"
+   "timestamp": "2026-12-06T06:30:46+00:00"
+  },
+  {
+   "metrics": {
+    "category_counts": {
+     "Business and Funding": 3,
+     "Industry Analysis": 4,
+     "Model Release": 10,
+     "Policy and Safety": 18,
+     "Product and Platform": 18,
+     "Research Paper": 20
+    },
+    "category_shares": {
+     "Business and Funding": 4.1,
+     "Industry Analysis": 5.5,
+     "Model Release": 13.7,
+     "Policy and Safety": 24.7,
+     "Product and Platform": 24.7,
+     "Research Paper": 27.4
+    },
+    "claim_type_counts": {
+     "announcement": 15,
+     "case_study": 9,
+     "funding_event": 2,
+     "policy_move": 7,
+     "result": 12,
+     "uncoded": 28
+    },
+    "date_from": "2026-05-08",
+    "date_to": "2026-12-06",
+    "deltas": {
+     "category_share_points": {
+      "Business and Funding": 0.0,
+      "Industry Analysis": 0.0,
+      "Model Release": 0.0,
+      "Policy and Safety": 0.0,
+      "Product and Platform": 0.0,
+      "Research Paper": 0.0
+     },
+     "previous_category_shares": {
+      "Business and Funding": 4.1,
+      "Industry Analysis": 5.5,
+      "Model Release": 13.7,
+      "Policy and Safety": 24.7,
+      "Product and Platform": 24.7,
+      "Research Paper": 27.4
+     },
+     "total_dots_change": 0
+    },
+    "direction_counts": {
+     "expansion": 7,
+     "restriction": 1,
+     "uncoded": 65
+    },
+    "keyword_frequency": {
+     "agent": 7,
+     "agentic": 4,
+     "agents": 14,
+     "code": 3,
+     "coding": 4,
+     "enterprise": 3,
+     "gpu": 3,
+     "inference": 3,
+     "model": 6,
+     "models": 14,
+     "policy": 2,
+     "reasoning": 3,
+     "research": 4,
+     "robot": 2,
+     "training": 3
+    },
+    "source_counts": {
+     "AWS Machine Learning Blog": 7,
+     "BAIR Blog": 10,
+     "DeepMind Blog": 7,
+     "Hacker News": 5,
+     "Hugging Face Blog": 5,
+     "OpenAI News": 14,
+     "arXiv cs.AI": 25
+    },
+    "total_dots": 73,
+    "uncoded_count": 28,
+    "uncoded_share": 38.4,
+    "velocity_per_week": {
+     "2026-W19": 1,
+     "2026-W27": 1,
+     "2026-W28": 1,
+     "2026-W30": 1,
+     "2026-W31": 1,
+     "2026-W46": 4,
+     "2026-W47": 10,
+     "2026-W48": 7,
+     "2026-W49": 47
+    }
+   },
+   "timestamp": "2026-12-06T06:31:36+00:00"
   }
  ],
- "model_note": "24 model pattern(s) met a generation threshold this run; 24 active in the registry.",
+ "model_note": "22 model pattern(s) met a generation threshold this run; 24 active in the registry.",
  "model_params": {
   "R1": {
    "min_categories": 2,
@@ -3764,6 +3847,7 @@
    "distinct_sources": 1,
    "falsifier": "Weakened if ChatGPT produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 1,
    "key": "ChatGPT",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
@@ -3780,7 +3864,8 @@
     "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
     "https://openai.com/index/expanding-ai-access-california-government",
     "https://openai.com/index/expanding-our-salesforce-partnership"
-   ]
+   ],
+   "verification_status": "retired"
   },
   {
    "categories": "Business and Funding, Industry Analysis, Policy and Safety, Product and Platform",
@@ -3788,6 +3873,7 @@
    "distinct_sources": 2,
    "falsifier": "Weakened if OpenAI produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 1,
    "key": "OpenAI",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
@@ -3808,50 +3894,52 @@
     "https://openai.com/index/openai-aws-reinvent-2026",
     "https://openai.com/index/people-must-remain-in-control-of-the-future",
     "https://www.anthropic.com/news/joint-statement-cryptography"
-   ]
+   ],
+   "verification_status": "retired"
   },
   {
    "categories": "Industry Analysis, Model Release, Policy and Safety, Product and Platform",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 3,
    "falsifier": "Weakened if Amazon produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Amazon",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
    "model_id": "M-003",
-   "qualitative_evidence": "Claim types among supporting dots: announcement 4, funding_event 1, policy_move 1, result 1, uncoded 1",
-   "quantitative_evidence": "Amazon appears in 8 of 75 dots (10.7% of the corpus), across 4 categories and 3 distinct source(s)",
+   "qualitative_evidence": "Claim types among supporting dots: announcement 3, funding_event 1, policy_move 1, uncoded 1",
+   "quantitative_evidence": "Amazon appears in 6 of 73 dots (8.2% of the corpus), across 4 categories and 3 distinct source(s)",
    "rule": "R1 entity_convergence",
-   "runs_without_new": 0,
-   "statement": "Amazon is active across 4 categories (Industry Analysis, Model Release, Policy and Safety, Product and Platform) with 8 dots in the current corpus.",
+   "runs_without_new": 1,
+   "statement": "Amazon is active across 4 categories (Industry Analysis, Model Release, Policy and Safety, Product and Platform) with 6 dots in the current corpus.",
    "status": "active",
-   "supporting_dots": 8,
+   "supporting_dots": 6,
    "supporting_urls": [
     "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-inference-2026-launches-in-review-part-2",
     "https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill",
-    "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-sagemaker-hyperpod-global-inference-gateway-one-endpoint-across-regions-and-clusters",
-    "https://aws.amazon.com/blogs/machine-learning/introducing-enhanced-observability-in-amazon-sagemaker-hyperpod-to-diagnose-gpu-training-issues",
     "https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm",
     "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls",
     "https://bair.berkeley.edu/blog/2026/07/01/grads-2026",
     "https://openai.com/index/joint-statement-post-quantum-cryptography"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Industry Analysis, Model Release, Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 4,
    "falsifier": "Weakened if Anthropic produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Anthropic",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
    "model_id": "M-004",
    "qualitative_evidence": "Claim types among supporting dots: announcement 1, funding_event 1, policy_move 3, result 1",
-   "quantitative_evidence": "Anthropic appears in 6 of 75 dots (8.0% of the corpus), across 4 categories and 4 distinct source(s)",
+   "quantitative_evidence": "Anthropic appears in 6 of 73 dots (8.2% of the corpus), across 4 categories and 4 distinct source(s)",
    "rule": "R1 entity_convergence",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Anthropic is active across 4 categories (Industry Analysis, Model Release, Policy and Safety, Research Paper) with 6 dots in the current corpus.",
    "status": "active",
    "supporting_dots": 6,
@@ -3862,22 +3950,24 @@
     "https://openai.com/index/joint-statement-post-quantum-cryptography",
     "https://openai.com/index/joint-statement-recent-advances-cryptography",
     "https://www.anthropic.com/news/joint-statement-cryptography"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Business and Funding, Industry Analysis, Product and Platform",
-   "counter_evidence": "All supporting dots come from a single source (OpenAI News); Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "All supporting dots come from a single source (OpenAI News); Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 1,
    "falsifier": "Weakened if ChatGPT produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "ChatGPT",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
    "model_id": "M-005",
    "qualitative_evidence": "Claim types among supporting dots: announcement 2, case_study 1, funding_event 1",
-   "quantitative_evidence": "ChatGPT appears in 4 of 75 dots (5.3% of the corpus), across 3 categories and 1 distinct source(s)",
+   "quantitative_evidence": "ChatGPT appears in 4 of 73 dots (5.5% of the corpus), across 3 categories and 1 distinct source(s)",
    "rule": "R1 entity_convergence",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "ChatGPT is active across 3 categories (Business and Funding, Industry Analysis, Product and Platform) with 4 dots in the current corpus.",
    "status": "active",
    "supporting_dots": 4,
@@ -3886,22 +3976,24 @@
     "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
     "https://openai.com/index/expanding-ai-access-california-government",
     "https://openai.com/index/expanding-our-salesforce-partnership"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Model Release, Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 3,
    "falsifier": "Weakened if Claude produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Claude",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
    "model_id": "M-006",
    "qualitative_evidence": "Claim types among supporting dots: announcement 1, policy_move 1, result 2, uncoded 2",
-   "quantitative_evidence": "Claude appears in 6 of 75 dots (8.0% of the corpus), across 3 categories and 3 distinct source(s)",
+   "quantitative_evidence": "Claude appears in 6 of 73 dots (8.2% of the corpus), across 3 categories and 3 distinct source(s)",
    "rule": "R1 entity_convergence",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Claude is active across 3 categories (Model Release, Policy and Safety, Research Paper) with 6 dots in the current corpus.",
    "status": "active",
    "supporting_dots": 6,
@@ -3912,22 +4004,24 @@
     "https://bair.berkeley.edu/blog/2026/12/05/fantasticml",
     "https://ghollbeck.github.io/claude-coke-blog",
     "https://oleksgorpynich.com/blog/claude-drone"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 2,
    "falsifier": "Weakened if DeepSeek produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "DeepSeek",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
    "model_id": "M-007",
    "qualitative_evidence": "Claim types among supporting dots: result 3",
-   "quantitative_evidence": "DeepSeek appears in 3 of 75 dots (4.0% of the corpus), across 2 categories and 2 distinct source(s)",
+   "quantitative_evidence": "DeepSeek appears in 3 of 73 dots (4.1% of the corpus), across 2 categories and 2 distinct source(s)",
    "rule": "R1 entity_convergence",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "DeepSeek is active across 2 categories (Policy and Safety, Research Paper) with 3 dots in the current corpus.",
    "status": "active",
    "supporting_dots": 3,
@@ -3935,22 +4029,24 @@
     "https://arxiv.org/abs/2612.06157v1",
     "https://bair.berkeley.edu/blog/2026/05/08/adaptive-parallel-reasoning",
     "https://bair.berkeley.edu/blog/2026/12/03/fcs2"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Model Release, Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 2,
    "falsifier": "Weakened if Gemini produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Gemini",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
    "model_id": "M-008",
    "qualitative_evidence": "Claim types among supporting dots: announcement 4, policy_move 3, result 1",
-   "quantitative_evidence": "Gemini appears in 8 of 75 dots (10.7% of the corpus), across 3 categories and 2 distinct source(s)",
+   "quantitative_evidence": "Gemini appears in 8 of 73 dots (11.0% of the corpus), across 3 categories and 2 distinct source(s)",
    "rule": "R1 entity_convergence",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Gemini is active across 3 categories (Model Release, Policy and Safety, Research Paper) with 8 dots in the current corpus.",
    "status": "active",
    "supporting_dots": 8,
@@ -3963,22 +4059,24 @@
     "https://deepmind.google/blog/introducing-gemini-4-hydrogen",
     "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate",
     "https://deepmind.google/blog/introducing-gemini-4-neon"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Industry Analysis, Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 3,
    "falsifier": "Weakened if Google produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Google",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
    "model_id": "M-009",
    "qualitative_evidence": "Claim types among supporting dots: case_study 1, funding_event 1, policy_move 1",
-   "quantitative_evidence": "Google appears in 3 of 75 dots (4.0% of the corpus), across 3 categories and 3 distinct source(s)",
+   "quantitative_evidence": "Google appears in 3 of 73 dots (4.1% of the corpus), across 3 categories and 3 distinct source(s)",
    "rule": "R1 entity_convergence",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Google is active across 3 categories (Industry Analysis, Policy and Safety, Research Paper) with 3 dots in the current corpus.",
    "status": "active",
    "supporting_dots": 3,
@@ -3986,23 +4084,25 @@
     "https://arxiv.org/abs/2612.06172v1",
     "https://bair.berkeley.edu/blog/2026/07/01/grads-2026",
     "https://openai.com/index/joint-statement-post-quantum-cryptography"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
-   "categories": "Industry Analysis, Model Release, Policy and Safety, Product and Platform, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "categories": "Industry Analysis, Policy and Safety, Product and Platform, Research Paper",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 3,
    "falsifier": "Weakened if Meta produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Meta",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
    "model_id": "M-010",
    "qualitative_evidence": "Claim types among supporting dots: announcement 2, funding_event 2, policy_move 2, result 1",
-   "quantitative_evidence": "Meta appears in 7 of 75 dots (9.3% of the corpus), across 5 categories and 3 distinct source(s)",
+   "quantitative_evidence": "Meta appears in 7 of 73 dots (9.6% of the corpus), across 4 categories and 3 distinct source(s)",
    "rule": "R1 entity_convergence",
-   "runs_without_new": 0,
-   "statement": "Meta is active across 5 categories (Industry Analysis, Model Release, Policy and Safety, Product and Platform, Research Paper) with 7 dots in the current corpus.",
+   "runs_without_new": 1,
+   "statement": "Meta is active across 4 categories (Industry Analysis, Policy and Safety, Product and Platform, Research Paper) with 7 dots in the current corpus.",
    "status": "active",
    "supporting_dots": 7,
    "supporting_urls": [
@@ -4013,22 +4113,24 @@
     "https://bair.berkeley.edu/blog/2026/11/09/bair-at-corl-2026",
     "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026",
     "https://openai.com/index/joint-statement-post-quantum-cryptography"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 2,
    "falsifier": "Weakened if NVIDIA produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "NVIDIA",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
    "model_id": "M-011",
    "qualitative_evidence": "Claim types among supporting dots: policy_move 2, result 1",
-   "quantitative_evidence": "NVIDIA appears in 3 of 75 dots (4.0% of the corpus), across 2 categories and 2 distinct source(s)",
+   "quantitative_evidence": "NVIDIA appears in 3 of 73 dots (4.1% of the corpus), across 2 categories and 2 distinct source(s)",
    "rule": "R1 entity_convergence",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "NVIDIA is active across 2 categories (Policy and Safety, Research Paper) with 3 dots in the current corpus.",
    "status": "active",
    "supporting_dots": 3,
@@ -4036,22 +4138,24 @@
     "https://arxiv.org/abs/2612.06141v1",
     "https://arxiv.org/abs/2612.06192v1",
     "https://bair.berkeley.edu/blog/2026/07/29/cuda-to-mlx-k-search"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Business and Funding, Industry Analysis, Policy and Safety, Product and Platform, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 3,
    "falsifier": "Weakened if OpenAI produces no new dots in the next two runs, or if its new dots fall in only one category.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "OpenAI",
    "last_checked": "2026-12-06",
    "mechanism": "An actor that appears across several categories of public activity is widening the surface over which it operates. Breadth across categories, not any single announcement, is the structural signal: it indicates the actor's programme extends beyond one line of work.",
    "model_id": "M-012",
    "qualitative_evidence": "Claim types among supporting dots: announcement 1, case_study 2, funding_event 2, policy_move 5, result 3",
-   "quantitative_evidence": "OpenAI appears in 13 of 75 dots (17.3% of the corpus), across 5 categories and 3 distinct source(s)",
+   "quantitative_evidence": "OpenAI appears in 13 of 73 dots (17.8% of the corpus), across 5 categories and 3 distinct source(s)",
    "rule": "R1 entity_convergence",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "OpenAI is active across 5 categories (Business and Funding, Industry Analysis, Policy and Safety, Product and Platform, Research Paper) with 13 dots in the current corpus.",
    "status": "active",
    "supporting_dots": 13,
@@ -4069,34 +4173,31 @@
     "https://openai.com/index/openai-aws-reinvent-2026",
     "https://openai.com/index/people-must-remain-in-control-of-the-future",
     "https://www.anthropic.com/news/joint-statement-cryptography"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "before_share": 6.8,
    "categories": "Model Release",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06; Share movement between two runs can reflect feed composition rather than the field itself",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06; Share movement between two runs can reflect feed composition rather than the field itself",
    "distinct_sources": 4,
    "falsifier": "Weakened if the Model Release share falls back below 6.8% in a later run.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Model Release",
    "last_checked": "2026-12-06",
    "mechanism": "A rising share means the composition of public activity is shifting, not only its volume. Composition shifts reflect where effort and resources are being reallocated, which is a slower signal than the level of activity itself.",
    "model_id": "M-013",
-   "qualitative_evidence": "Claim types among supporting dots: announcement 10, result 1, uncoded 4",
-   "quantitative_evidence": "Share rose 13.2 points, from 6.8% to 20.0%; 15 of 75 dots are now in this category, from 4 distinct source(s)",
+   "qualitative_evidence": "Claim types among supporting dots: announcement 6, uncoded 4",
+   "quantitative_evidence": "Share rose 6.9 points, from 6.8% to 13.7%; 10 of 73 dots are now in this category, from 4 distinct source(s)",
    "rule": "R2 category_share_rise",
-   "runs_without_new": 0,
-   "statement": "The share of Model Release dots rose from 6.8% to 20.0% between runs.",
+   "runs_without_new": 1,
+   "statement": "The share of Model Release dots rose from 6.8% to 13.7% between runs.",
    "status": "active",
-   "supporting_dots": 15,
+   "supporting_dots": 10,
    "supporting_urls": [
-    "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-sagemaker-hyperpod-global-inference-gateway-one-endpoint-across-regions-and-clusters",
-    "https://aws.amazon.com/blogs/machine-learning/introducing-enhanced-observability-in-amazon-sagemaker-hyperpod-to-diagnose-gpu-training-issues",
-    "https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm",
     "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls",
-    "https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together",
     "https://deepmind.google/blog/gemini-4-carbon-is-now-available",
-    "https://deepmind.google/blog/introducing-alphaproof-code",
     "https://deepmind.google/blog/introducing-gemini-4-hydrogen",
     "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate",
     "https://deepmind.google/blog/introducing-gemini-4-neon",
@@ -4105,33 +4206,38 @@
     "https://huggingface.co/blog/openrouter",
     "https://mistral.ai/products/vibe",
     "https://oleksgorpynich.com/blog/claude-drone"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "before_share": 15.9,
    "categories": "Product and Platform",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06; Share movement between two runs can reflect feed composition rather than the field itself",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06; Share movement between two runs can reflect feed composition rather than the field itself",
    "distinct_sources": 5,
    "falsifier": "Weakened if the Product and Platform share falls back below 15.9% in a later run.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Product and Platform",
    "last_checked": "2026-12-06",
    "mechanism": "A rising share means the composition of public activity is shifting, not only its volume. Composition shifts reflect where effort and resources are being reallocated, which is a slower signal than the level of activity itself.",
    "model_id": "M-014",
-   "qualitative_evidence": "Claim types among supporting dots: announcement 5, case_study 6, uncoded 4",
-   "quantitative_evidence": "Share rose 4.1 points, from 15.9% to 20.0%; 15 of 75 dots are now in this category, from 5 distinct source(s)",
+   "qualitative_evidence": "Claim types among supporting dots: announcement 8, case_study 6, uncoded 4",
+   "quantitative_evidence": "Share rose 8.8 points, from 15.9% to 24.7%; 18 of 73 dots are now in this category, from 5 distinct source(s)",
    "rule": "R2 category_share_rise",
-   "runs_without_new": 0,
-   "statement": "The share of Product and Platform dots rose from 15.9% to 20.0% between runs.",
+   "runs_without_new": 1,
+   "statement": "The share of Product and Platform dots rose from 15.9% to 24.7% between runs.",
    "status": "active",
-   "supporting_dots": 15,
+   "supporting_dots": 18,
    "supporting_urls": [
     "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-inference-2026-launches-in-review-part-2",
     "https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm",
     "https://aws.amazon.com/blogs/machine-learning/meta-ads-is-now-available-in-aws-quick",
     "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization",
+    "https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together",
     "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification",
     "https://deepmind.google/blog/genie-4-is-now-available",
+    "https://deepmind.google/blog/introducing-alphaproof-code",
     "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
     "https://huggingface.co/blog/agent-evals-on-the-hub",
     "https://huggingface.co/blog/training-swarms",
@@ -4141,42 +4247,44 @@
     "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
     "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
     "https://openai.com/index/expanding-ai-access-california-government"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Industry Analysis, Model Release, Policy and Safety, Product and Platform",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 3,
    "falsifier": "Weakened if no further dots for Amazon appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Amazon",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
    "model_id": "M-015",
-   "qualitative_evidence": "Claim types among supporting dots: announcement 4, funding_event 1, policy_move 1, result 1, uncoded 1",
-   "quantitative_evidence": "Amazon appears in 8 dots from 2026-07-01 to 2026-12-02, a span of 154 days; supporting dots come from 3 distinct source(s)",
+   "qualitative_evidence": "Claim types among supporting dots: announcement 3, funding_event 1, policy_move 1, uncoded 1",
+   "quantitative_evidence": "Amazon appears in 6 dots from 2026-07-01 to 2026-12-02, a span of 154 days; supporting dots come from 3 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
-   "statement": "Amazon has a thread of 8 dots spanning 154 days.",
+   "runs_without_new": 1,
+   "statement": "Amazon has a thread of 6 dots spanning 154 days.",
    "status": "active",
-   "supporting_dots": 8,
+   "supporting_dots": 6,
    "supporting_urls": [
     "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-inference-2026-launches-in-review-part-2",
     "https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill",
-    "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-sagemaker-hyperpod-global-inference-gateway-one-endpoint-across-regions-and-clusters",
-    "https://aws.amazon.com/blogs/machine-learning/introducing-enhanced-observability-in-amazon-sagemaker-hyperpod-to-diagnose-gpu-training-issues",
     "https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm",
     "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls",
     "https://bair.berkeley.edu/blog/2026/07/01/grads-2026",
     "https://openai.com/index/joint-statement-post-quantum-cryptography"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Industry Analysis, Model Release, Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 4,
    "falsifier": "Weakened if no further dots for Anthropic appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Anthropic",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
@@ -4184,7 +4292,7 @@
    "qualitative_evidence": "Claim types among supporting dots: announcement 1, funding_event 1, policy_move 3, result 1",
    "quantitative_evidence": "Anthropic appears in 6 dots from 2026-07-01 to 2026-12-05, a span of 157 days; supporting dots come from 4 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Anthropic has a thread of 6 dots spanning 157 days.",
    "status": "active",
    "supporting_dots": 6,
@@ -4195,14 +4303,16 @@
     "https://openai.com/index/joint-statement-post-quantum-cryptography",
     "https://openai.com/index/joint-statement-recent-advances-cryptography",
     "https://www.anthropic.com/news/joint-statement-cryptography"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Industry Analysis, Policy and Safety",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 2,
    "falsifier": "Weakened if no further dots for Apple appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Apple",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
@@ -4210,21 +4320,23 @@
    "qualitative_evidence": "Claim types among supporting dots: policy_move 2",
    "quantitative_evidence": "Apple appears in 2 dots from 2026-07-29 to 2026-12-02, a span of 126 days; supporting dots come from 2 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Apple has a thread of 2 dots spanning 126 days.",
    "status": "active",
    "supporting_dots": 2,
    "supporting_urls": [
     "https://bair.berkeley.edu/blog/2026/07/29/cuda-to-mlx-k-search",
     "https://openai.com/index/joint-statement-post-quantum-cryptography"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Model Release, Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 3,
    "falsifier": "Weakened if no further dots for Claude appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Claude",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
@@ -4232,7 +4344,7 @@
    "qualitative_evidence": "Claim types among supporting dots: announcement 1, policy_move 1, result 2, uncoded 2",
    "quantitative_evidence": "Claude appears in 6 dots from 2026-07-07 to 2026-12-06, a span of 152 days; supporting dots come from 3 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Claude has a thread of 6 dots spanning 152 days.",
    "status": "active",
    "supporting_dots": 6,
@@ -4243,14 +4355,16 @@
     "https://bair.berkeley.edu/blog/2026/12/05/fantasticml",
     "https://ghollbeck.github.io/claude-coke-blog",
     "https://oleksgorpynich.com/blog/claude-drone"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 2,
    "falsifier": "Weakened if no further dots for DeepSeek appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "DeepSeek",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
@@ -4258,7 +4372,7 @@
    "qualitative_evidence": "Claim types among supporting dots: result 3",
    "quantitative_evidence": "DeepSeek appears in 3 dots from 2026-05-08 to 2026-12-03, a span of 209 days; supporting dots come from 2 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "DeepSeek has a thread of 3 dots spanning 209 days.",
    "status": "active",
    "supporting_dots": 3,
@@ -4266,14 +4380,16 @@
     "https://arxiv.org/abs/2612.06157v1",
     "https://bair.berkeley.edu/blog/2026/05/08/adaptive-parallel-reasoning",
     "https://bair.berkeley.edu/blog/2026/12/03/fcs2"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Model Release, Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 2,
    "falsifier": "Weakened if no further dots for Gemini appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Gemini",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
@@ -4281,7 +4397,7 @@
    "qualitative_evidence": "Claim types among supporting dots: announcement 4, policy_move 3, result 1",
    "quantitative_evidence": "Gemini appears in 8 dots from 2026-07-29 to 2026-12-05, a span of 129 days; supporting dots come from 2 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Gemini has a thread of 8 dots spanning 129 days.",
    "status": "active",
    "supporting_dots": 8,
@@ -4294,14 +4410,16 @@
     "https://deepmind.google/blog/introducing-gemini-4-hydrogen",
     "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate",
     "https://deepmind.google/blog/introducing-gemini-4-neon"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Industry Analysis, Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 3,
    "falsifier": "Weakened if no further dots for Google appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Google",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
@@ -4309,7 +4427,7 @@
    "qualitative_evidence": "Claim types among supporting dots: case_study 1, funding_event 1, policy_move 1",
    "quantitative_evidence": "Google appears in 3 dots from 2026-07-01 to 2026-12-03, a span of 155 days; supporting dots come from 3 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Google has a thread of 3 dots spanning 155 days.",
    "status": "active",
    "supporting_dots": 3,
@@ -4317,14 +4435,16 @@
     "https://arxiv.org/abs/2612.06172v1",
     "https://bair.berkeley.edu/blog/2026/07/01/grads-2026",
     "https://openai.com/index/joint-statement-post-quantum-cryptography"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Model Release, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 2,
    "falsifier": "Weakened if no further dots for Hugging Face appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Hugging Face",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
@@ -4332,21 +4452,23 @@
    "qualitative_evidence": "Claim types among supporting dots: result 1, uncoded 1",
    "quantitative_evidence": "Hugging Face appears in 2 dots from 2026-11-16 to 2026-12-03, a span of 17 days; supporting dots come from 2 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Hugging Face has a thread of 2 dots spanning 17 days.",
    "status": "active",
    "supporting_dots": 2,
    "supporting_urls": [
     "https://bair.berkeley.edu/blog/2026/12/03/fcs2",
     "https://huggingface.co/blog/openrouter"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
-   "categories": "Industry Analysis, Model Release, Policy and Safety, Product and Platform, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "categories": "Industry Analysis, Policy and Safety, Product and Platform, Research Paper",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 3,
    "falsifier": "Weakened if no further dots for Meta appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Meta",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
@@ -4354,7 +4476,7 @@
    "qualitative_evidence": "Claim types among supporting dots: announcement 2, funding_event 2, policy_move 2, result 1",
    "quantitative_evidence": "Meta appears in 7 dots from 2026-07-01 to 2026-12-04, a span of 156 days; supporting dots come from 3 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Meta has a thread of 7 dots spanning 156 days.",
    "status": "active",
    "supporting_dots": 7,
@@ -4366,14 +4488,16 @@
     "https://bair.berkeley.edu/blog/2026/11/09/bair-at-corl-2026",
     "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026",
     "https://openai.com/index/joint-statement-post-quantum-cryptography"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Model Release, Policy and Safety",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 2,
    "falsifier": "Weakened if no further dots for Mistral appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "Mistral",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
@@ -4381,21 +4505,23 @@
    "qualitative_evidence": "Claim types among supporting dots: funding_event 1, uncoded 1",
    "quantitative_evidence": "Mistral appears in 2 dots from 2026-07-01 to 2026-12-05, a span of 157 days; supporting dots come from 2 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "Mistral has a thread of 2 dots spanning 157 days.",
    "status": "active",
    "supporting_dots": 2,
    "supporting_urls": [
     "https://bair.berkeley.edu/blog/2026/07/01/grads-2026",
     "https://mistral.ai/products/vibe"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Policy and Safety, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 2,
    "falsifier": "Weakened if no further dots for NVIDIA appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "NVIDIA",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
@@ -4403,7 +4529,7 @@
    "qualitative_evidence": "Claim types among supporting dots: policy_move 2, result 1",
    "quantitative_evidence": "NVIDIA appears in 3 dots from 2026-07-29 to 2026-12-03, a span of 127 days; supporting dots come from 2 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "NVIDIA has a thread of 3 dots spanning 127 days.",
    "status": "active",
    "supporting_dots": 3,
@@ -4411,14 +4537,16 @@
     "https://arxiv.org/abs/2612.06141v1",
     "https://arxiv.org/abs/2612.06192v1",
     "https://bair.berkeley.edu/blog/2026/07/29/cuda-to-mlx-k-search"
-   ]
+   ],
+   "verification_status": "unverified"
   },
   {
    "categories": "Business and Funding, Industry Analysis, Policy and Safety, Product and Platform, Research Paper",
-   "counter_evidence": "Uncoded share of the corpus is 37.3% (28 of 75 dots); Corpus window is 2026-05-08 to 2026-12-06",
+   "counter_evidence": "Uncoded share of the corpus is 38.4% (28 of 73 dots); Corpus window is 2026-05-08 to 2026-12-06",
    "distinct_sources": 3,
    "falsifier": "Weakened if no further dots for OpenAI appear within 30 days after the window end.",
    "first_seen": "2026-12-06",
+   "inspection_opportunities": 0,
    "key": "OpenAI",
    "last_checked": "2026-12-06",
    "mechanism": "Activity that persists across a long window is driven by something slower than a news cycle. A thread spanning weeks points to an underlying programme or commitment rather than a one-off event.",
@@ -4426,7 +4554,7 @@
    "qualitative_evidence": "Claim types among supporting dots: announcement 1, case_study 2, funding_event 2, policy_move 5, result 3",
    "quantitative_evidence": "OpenAI appears in 13 dots from 2026-05-08 to 2026-12-05, a span of 211 days; supporting dots come from 3 distinct source(s)",
    "rule": "R3 long_thread",
-   "runs_without_new": 0,
+   "runs_without_new": 1,
    "statement": "OpenAI has a thread of 13 dots spanning 211 days.",
    "status": "active",
    "supporting_dots": 13,
@@ -4444,7 +4572,8 @@
     "https://openai.com/index/openai-aws-reinvent-2026",
     "https://openai.com/index/people-must-remain-in-control-of-the-future",
     "https://www.anthropic.com/news/joint-statement-cryptography"
-   ]
+   ],
+   "verification_status": "unverified"
   }
  ],
  "open_items": [
@@ -4563,7 +4692,7 @@
   {
    "date_raised": "2026-12-06",
    "item": "Goal infeasible for this run",
-   "reason": "Goal infeasible: required steps need 310s including buffer, but only 120s remain before the deadline.",
+   "reason": "Goal infeasible: required steps need 310s including buffer, but only 119s remain before the deadline.",
    "source": "baseline-agent",
    "url": ""
   },
@@ -4611,6 +4740,13 @@
   },
   {
    "date_raised": "2026-12-06",
+   "item": "Introducing Amazon SageMaker HyperPod Global Inference Gateway: One endpoint across Regions and clusters",
+   "reason": "No classification rule matched",
+   "source": "AWS Machine Learning Blog",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-sagemaker-hyperpod-global-inference-gateway-one-endpoint-across-regions-and-clusters"
+  },
+  {
+   "date_raised": "2026-12-06",
    "item": "How Standard Bank Group automates AI risk assessment for generative AI",
    "reason": "No classification rule matched",
    "source": "AWS Machine Learning Blog",
@@ -4622,6 +4758,13 @@
    "reason": "No classification rule matched",
    "source": "AWS Machine Learning Blog",
    "url": "https://aws.amazon.com/blogs/machine-learning/announcing-amazon-textract-insights-verifiable-generative-ai-for-documents"
+  },
+  {
+   "date_raised": "2026-12-06",
+   "item": "Introducing enhanced infrastructure observability in Amazon SageMaker HyperPod",
+   "reason": "No classification rule matched",
+   "source": "AWS Machine Learning Blog",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-enhanced-observability-in-amazon-sagemaker-hyperpod-to-diagnose-gpu-training-issues"
   },
   {
    "date_raised": "2026-12-06",
@@ -4764,12 +4907,22 @@
    "url": "https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite"
   }
  ],
+ "outcome": {
+  "as_of": "2026-12-06",
+  "counts": {
+   "retired": 2,
+   "unverified": 24,
+   "verified_surviving": 0,
+   "weakened": 0
+  },
+  "unit": "verified surviving model"
+ },
  "rule_stats": {
   "R1": {
    "consecutive_zero": 0
   },
   "R2": {
-   "consecutive_zero": 0
+   "consecutive_zero": 1
   },
   "R3": {
    "consecutive_zero": 0
@@ -5034,7 +5187,7 @@
    "retired_reason": "",
    "runs_collected": 1,
    "status": "active",
-   "total_new": 9
+   "total_new": 7
   },
   "bair_blog": {
    "activated_date": "2026-12-06",
@@ -5075,9 +5228,9 @@
   "huggingface_blog": {
    "activated_date": "",
    "consecutive_failures": 0,
-   "consecutive_zero_new": 0,
+   "consecutive_zero_new": 1,
    "retired_reason": "",
-   "runs_collected": 3,
+   "runs_collected": 4,
    "status": "active",
    "total_new": 5
   },
@@ -5249,6 +5402,13 @@
   {
    "date": "2026-11-20",
    "source": "AWS Machine Learning Blog",
+   "summary": "Amazon SageMaker HyperPod introduces the Global Inference Gateway, one managed endpoint that routes inference requests across your HyperPod clusters in one Region or across Regions.",
+   "title": "Introducing Amazon SageMaker HyperPod Global Inference Gateway: One endpoint across Regions and clusters",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-sagemaker-hyperpod-global-inference-gateway-one-endpoint-across-regions-and-clusters"
+  },
+  {
+   "date": "2026-11-20",
+   "source": "AWS Machine Learning Blog",
    "summary": "Standard Bank Group automated the evidence behind its generative AI approval gates.",
    "title": "How Standard Bank Group automates AI risk assessment for generative AI",
    "url": "https://aws.amazon.com/blogs/machine-learning/how-standard-bank-group-automates-ai-risk-assessment-for-generative-ai"
@@ -5259,6 +5419,13 @@
    "summary": "Announcing the general availability of Amazon Textract Insights, a new generative AI feature of Amazon Textract.",
    "title": "Announcing Amazon Textract Insights: Verifiable generative AI for documents",
    "url": "https://aws.amazon.com/blogs/machine-learning/announcing-amazon-textract-insights-verifiable-generative-ai-for-documents"
+  },
+  {
+   "date": "2026-11-20",
+   "source": "AWS Machine Learning Blog",
+   "summary": "Amazon SageMaker HyperPod now offers enhanced observability to help you diagnose GPU training issues faster.",
+   "title": "Introducing enhanced infrastructure observability in Amazon SageMaker HyperPod",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-enhanced-observability-in-amazon-sagemaker-hyperpod-to-diagnose-gpu-training-issues"
   },
   {
    "date": "2026-12-04",
