@@ -2,7 +2,7 @@
 
 # Business Requirements Document (BRD): autonomous-baseline-agent
 
-Generated: 2026-12-06T03:28:28+00:00 by `generate_docs.py` from the configuration, code, tests, and stored output state present in this repository at generation time. Numbers below come only from those files; anything not measured is stated as unmeasured.
+Generated: 2026-12-06T07:29:22+00:00 by `generate_docs.py` from the configuration, code, tests, and stored output state present in this repository at generation time. Numbers below come only from those files; anything not measured is stated as unmeasured.
 
 ## 1. Purpose
 
@@ -55,7 +55,7 @@ Turn patterns into structured models that each state a mechanism, evidence, coun
 
 ## 6. Success criteria (target state of the standard goal)
 
-The standard goal (config/goal.json) defines done as: The workbook at output/baseline.xlsx is rendered with all eight sheets; every collected item is either classified into the Baseline or recorded in Open Items with a reason; quantitative metrics, qualitative codes, connections, and threshold-based models are recomputed from the accumulated baseline; the gap between the target state and the measured state is computed and recorded; a Change Log row records the plan versus the actual for the run; a gap report is written to output/gap-report.md.
+The standard goal (config/goal.json) defines done as: The workbook at output/baseline.xlsx is rendered with all eight sheets; every collected item is either classified into the Baseline or recorded in Open Items with a reason; quantitative metrics, qualitative codes, connections, and threshold-based models are recomputed from the accumulated baseline; every registered model carries one of the four verification categories (unverified, verified_surviving, weakened, retired) and the outcome count of verified surviving models is recorded in state and in the gap report; the gap between the target state and the measured state is computed and recorded; a Change Log row records the plan versus the actual for the run; a gap report is written to output/gap-report.md.
 
 | Condition | Target (config/goal.json) |
 | --- | --- |
@@ -70,27 +70,27 @@ The evolution-demonstration goal (config/goal.evolution-demo.json) deliberately 
 
 ## 7. Measured state at generation time
 
-- Dots in the baseline: 75 (window 2026-05-08 to 2026-12-06)
+- Dots in the baseline: 73 (window 2026-05-08 to 2026-12-06)
 - Connections: 126
 - Models in the registry: 26 (24 active)
-- Evolution Log entries: 46
-- Open items on record: 45
-- Runs in the Change Log: 6
-- Uncoded share: 37.3% (28 dots)
+- Evolution Log entries: 47
+- Open items on record: 47
+- Runs in the Change Log: 7
+- Uncoded share: 38.4% (28 dots)
 - Distinct sources with dots: 7
-- Gap at the last recorded run: 4 unmet condition(s) (min_dots, min_dots_per_category, max_uncoded_share_percent, min_connections)
+- Gap at the last recorded run: 0 unmet condition(s)
 - Note: the stored state was produced against whichever goal was used for those runs (the standard goal or the evolution-demonstration goal), which is not identified in state.json; the gap figures above must be read against the goal of the run that produced them.
 
 Gap in the stored state:
 
 | Condition | Target | Current | Status |
 | --- | --- | --- | --- |
-| max_uncoded_share_percent | 10.0 | 37.3 | UNMET |
-| min_connections | 150 | 126 | UNMET |
-| min_distinct_sources | 5 | 7 | met |
-| min_dots | 200 | 75 | UNMET |
-| min_dots_per_category | 20 | 3 | UNMET |
-| min_models | 5 | 24 | met |
+| max_uncoded_share_percent | 40.0 | 38.4 | met |
+| min_connections | 10 | 126 | met |
+| min_distinct_sources | 3 | 7 | met |
+| min_dots | 40 | 73 | met |
+| min_dots_per_category | 3 | 3 | met |
+| min_models | 1 | 24 | met |
 
 ## 8. Constraints and guardrails
 

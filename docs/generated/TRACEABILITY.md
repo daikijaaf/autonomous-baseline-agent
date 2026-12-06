@@ -2,7 +2,7 @@
 
 # Traceability Matrix: autonomous-baseline-agent
 
-Generated: 2026-12-06T03:28:28+00:00 by `generate_docs.py` from the configuration, code, tests, and stored output state present in this repository at generation time. Numbers below come only from those files; anything not measured is stated as unmeasured.
+Generated: 2026-12-06T07:29:22+00:00 by `generate_docs.py` from the configuration, code, tests, and stored output state present in this repository at generation time. Numbers below come only from those files; anything not measured is stated as unmeasured.
 
 ## 1. Matrix: business objective -> requirement -> module -> test
 

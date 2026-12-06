@@ -2,7 +2,7 @@
 
 # Test Specification Document (TSD): autonomous-baseline-agent
 
-Generated: 2026-12-06T03:28:28+00:00 by `generate_docs.py` from the configuration, code, tests, and stored output state present in this repository at generation time. Numbers below come only from those files; anything not measured is stated as unmeasured.
+Generated: 2026-12-06T07:29:22+00:00 by `generate_docs.py` from the configuration, code, tests, and stored output state present in this repository at generation time. Numbers below come only from those files; anything not measured is stated as unmeasured.
 
 ## 1. Test strategy
 
@@ -49,13 +49,13 @@ python -m unittest discover -s tests
 
 ## 6. Measured state the tests do not cover
 
-- Dots in the baseline: 75 (window 2026-05-08 to 2026-12-06)
+- Dots in the baseline: 73 (window 2026-05-08 to 2026-12-06)
 - Connections: 126
 - Models in the registry: 26 (24 active)
-- Evolution Log entries: 46
-- Open items on record: 45
-- Runs in the Change Log: 6
-- Uncoded share: 37.3% (28 dots)
+- Evolution Log entries: 47
+- Open items on record: 47
+- Runs in the Change Log: 7
+- Uncoded share: 38.4% (28 dots)
 - Distinct sources with dots: 7
-- Gap at the last recorded run: 4 unmet condition(s) (min_dots, min_dots_per_category, max_uncoded_share_percent, min_connections)
+- Gap at the last recorded run: 0 unmet condition(s)
 - Note: the stored state was produced against whichever goal was used for those runs (the standard goal or the evolution-demonstration goal), which is not identified in state.json; the gap figures above must be read against the goal of the run that produced them.

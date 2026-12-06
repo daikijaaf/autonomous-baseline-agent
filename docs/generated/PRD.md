@@ -2,13 +2,13 @@
 
 # Product Requirements Document (PRD): autonomous-baseline-agent
 
-Generated: 2026-12-06T03:28:28+00:00 by `generate_docs.py` from the configuration, code, tests, and stored output state present in this repository at generation time. Numbers below come only from those files; anything not measured is stated as unmeasured.
+Generated: 2026-12-06T07:29:22+00:00 by `generate_docs.py` from the configuration, code, tests, and stored output state present in this repository at generation time. Numbers below come only from those files; anything not measured is stated as unmeasured.
 
 ## 1. Product summary
 
 An autonomous, goal-driven agent that builds and maintains a structured baseline of public AI industry developments in a fixed workbook. It is not time-triggered: **there is no schedule**. A run starts from a goal spec and an absolute deadline, plans backwards from that deadline, and lets the gap stored by the previous run decide the run's form (expanded, standard, or contracted collection).
 
-Objective of the standard goal: Maintain a structured baseline of public AI industry developments in a fixed workbook format, and model what the accumulated dots show when they are connected looking backwards.
+Objective of the standard goal: Maintain a structured baseline of public AI industry developments in a fixed workbook format, and grow the count of models that survive verification: registered models that, after registration, pass at least three inspection runs that brought in new dots, without ever meeting their falsifier (elapsed time alone never verifies a model). Dots, connections, and unverified models are inputs and intermediate indicators, not the outcome.
 
 Deliverable: output/baseline.xlsx
 
@@ -228,22 +228,22 @@ Every run appends a Change Log row (plan versus actual per step, counts, stop re
 
 ## 5. Configuration surface (values read at generation time)
 
-- Classification ruleset: version 3, 8 categories: Policy and Safety, Business and Funding, Research Paper, Model Release, Product and Platform, Industry Analysis, Promoted: openai, Promoted: build.
+- Classification ruleset: version 1, 6 categories: Policy and Safety, Business and Funding, Research Paper, Model Release, Product and Platform, Industry Analysis.
 - Qualitative coding: 6 claim types, 2 directions, 19 configured entities, 34 configured keywords.
 - Allowlist: 5 sources (hackernews, arxiv_cs_ai, openai_blog, google_ai_blog, huggingface_blog); reserve pool: 3 sources (deepmind_blog, bair_blog, aws_ml_blog).
 - Evolution bounds: activation at 3 unmet conditions, maximum 8 active sources; retirement after 2 consecutive fetch failures or 3 consecutive zero-new runs; promotion above 20.0% unclassified share; item budget ceiling 120.
 
 ## 6. Measured state at generation time
 
-- Dots in the baseline: 75 (window 2026-05-08 to 2026-12-06)
+- Dots in the baseline: 73 (window 2026-05-08 to 2026-12-06)
 - Connections: 126
 - Models in the registry: 26 (24 active)
-- Evolution Log entries: 46
-- Open items on record: 45
-- Runs in the Change Log: 6
-- Uncoded share: 37.3% (28 dots)
+- Evolution Log entries: 47
+- Open items on record: 47
+- Runs in the Change Log: 7
+- Uncoded share: 38.4% (28 dots)
 - Distinct sources with dots: 7
-- Gap at the last recorded run: 4 unmet condition(s) (min_dots, min_dots_per_category, max_uncoded_share_percent, min_connections)
+- Gap at the last recorded run: 0 unmet condition(s)
 - Note: the stored state was produced against whichever goal was used for those runs (the standard goal or the evolution-demonstration goal), which is not identified in state.json; the gap figures above must be read against the goal of the run that produced them.
 
 ## 7. Unmeasured items
