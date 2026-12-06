@@ -1,0 +1,47 @@
+Timestamp,Kind,Detail,Reason,Before,After
+2026-12-06T02:54:17+00:00,model added,Model M-001 (R1 entity_convergence: ChatGPT) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:17+00:00,model added,Model M-002 (R1 entity_convergence: OpenAI) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:17+00:00,rule promoted,Rule 'Promoted: openai' added to config/rules.json (ruleset version 2); it would code 5 of 16 unclassified items,"Unclassified share this run was 26.7% (16 of 60 processed), above the 20.0% promotion threshold",ruleset version 1,ruleset version 2
+2026-12-06T02:54:18+00:00,form changed,"Collection contracted for this run: goal-required sources only, standard max_items",Stored gap is closed (0 unmet conditions),standard form,contracted form
+2026-12-06T02:54:18+00:00,threshold adjusted,R2 min_rise_points lowered from 5.0 to 4.0,R2 category_share_rise produced zero models in 2 consecutive runs; one step toward the floor of 2.0,5.0,4.0
+2026-12-06T02:54:18+00:00,threshold adjusted,R3 min_span_days lowered from 30 to 23,R3 long_thread produced zero models in 2 consecutive runs; one step toward the floor of 14,30,23
+2026-12-06T02:54:18+00:00,form changed,"Collection contracted for this run: goal-required sources only, standard max_items",Stored gap is closed (0 unmet conditions),standard form,contracted form
+2026-12-06T02:54:18+00:00,model weakened,Model M-001 (R1 entity_convergence: ChatGPT) weakened,Falsifier condition met: No new dots for ChatGPT in the last 2 runs,active,weakened
+2026-12-06T02:54:18+00:00,model weakened,Model M-002 (R1 entity_convergence: OpenAI) weakened,Falsifier condition met: No new dots for OpenAI in the last 2 runs,active,weakened
+2026-12-06T02:54:18+00:00,source retired,Source google_ai_blog retired,Yielded zero new dots in 3 consecutive runs (limit 3),active,retired
+2026-12-06T02:54:43+00:00,model retired,Model M-001 (R1 entity_convergence: ChatGPT) retired,Falsifier condition met again on a later run: No new dots for ChatGPT in the last 3 runs,weakened,retired
+2026-12-06T02:54:43+00:00,model retired,Model M-002 (R1 entity_convergence: OpenAI) retired,Falsifier condition met again on a later run: No new dots for OpenAI in the last 3 runs,weakened,retired
+2026-12-06T02:54:43+00:00,threshold adjusted,R2 min_rise_points lowered from 4.0 to 3.0,R2 category_share_rise produced zero models in 2 consecutive runs; one step toward the floor of 2.0,4.0,3.0
+2026-12-06T02:54:43+00:00,threshold adjusted,R3 min_span_days lowered from 23 to 16,R3 long_thread produced zero models in 2 consecutive runs; one step toward the floor of 14,23,16
+2026-12-06T02:54:43+00:00,source retired,Source arxiv_cs_ai retired,Yielded zero new dots in 3 consecutive runs (limit 3),active,retired
+2026-12-06T02:54:43+00:00,source retired,Source hackernews retired,Yielded zero new dots in 3 consecutive runs (limit 3),active,retired
+2026-12-06T02:54:43+00:00,source retired,Source openai_blog retired,Yielded zero new dots in 3 consecutive runs (limit 3),active,retired
+2026-12-06T02:54:43+00:00,source activated,Reserve source deepmind_blog activated,"Stored gap is large: 6 target conditions unmet (threshold 3); unmet: min_dots, min_dots_per_category, max_uncoded_share_percent, min_connections, min_models, min_distinct_sources",reserve,active
+2026-12-06T02:54:43+00:00,source activated,Reserve source bair_blog activated,"Stored gap is large: 6 target conditions unmet (threshold 3); unmet: min_dots, min_dots_per_category, max_uncoded_share_percent, min_connections, min_models, min_distinct_sources",reserve,active
+2026-12-06T02:54:43+00:00,source activated,Reserve source aws_ml_blog activated,"Stored gap is large: 6 target conditions unmet (threshold 3); unmet: min_dots, min_dots_per_category, max_uncoded_share_percent, min_connections, min_models, min_distinct_sources",reserve,active
+2026-12-06T02:54:43+00:00,form changed,"Collection expanded for this run: max_items 120, 3 reserve source(s) activated",Stored gap is large,max_items 60,max_items 120
+2026-12-06T02:54:44+00:00,model added,Model M-003 (R1 entity_convergence: Amazon) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-004 (R1 entity_convergence: Anthropic) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-005 (R1 entity_convergence: ChatGPT) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-006 (R1 entity_convergence: Claude) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-007 (R1 entity_convergence: DeepSeek) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-008 (R1 entity_convergence: Gemini) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-009 (R1 entity_convergence: Google) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-010 (R1 entity_convergence: Meta) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-011 (R1 entity_convergence: NVIDIA) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-012 (R1 entity_convergence: OpenAI) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-013 (R2 category_share_rise: Model Release) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-014 (R2 category_share_rise: Product and Platform) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-015 (R3 long_thread: Amazon) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-016 (R3 long_thread: Anthropic) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-017 (R3 long_thread: Apple) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-018 (R3 long_thread: Claude) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-019 (R3 long_thread: DeepSeek) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-020 (R3 long_thread: Gemini) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-021 (R3 long_thread: Google) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-022 (R3 long_thread: Hugging Face) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-023 (R3 long_thread: Meta) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-024 (R3 long_thread: Mistral) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-025 (R3 long_thread: NVIDIA) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,model added,Model M-026 (R3 long_thread: OpenAI) entered the registry as active,The pattern met its generation threshold this run,,active
+2026-12-06T02:54:44+00:00,rule promoted,Rule 'Promoted: build' added to config/rules.json (ruleset version 3); it would code 4 of 44 unclassified items,"Unclassified share this run was 47.5% (28 of 59 processed), above the 20.0% promotion threshold",ruleset version 2,ruleset version 3
