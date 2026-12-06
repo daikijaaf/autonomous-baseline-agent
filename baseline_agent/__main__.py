@@ -5,12 +5,20 @@ Usage:
     python -m baseline_agent run --mode live --deadline 2026-12-06T12:00:00Z
     python -m baseline_agent run --mode snapshot --goal config/goal.json --output-dir /tmp/out
     python -m baseline_agent docs
+    python -m baseline_agent reset
 
 There is no schedule. A run starts from a goal spec and an absolute
 deadline, given in the goal file or with --deadline.
+
+The reset command restores the initial state a fresh clone starts
+from: config/rules.json is replaced with the bundled initial ruleset
+(config/rules.initial.json, version 1) and the accumulated output
+state is removed, so the documented run sequence reproduces the
+README's numbers from scratch.
 """
 
 import argparse
+import shutil
 import sys
 from pathlib import Path
 
@@ -27,9 +35,28 @@ def main(argv=None):
     run_parser.add_argument("--deadline", default=None, help="Absolute deadline, ISO 8601 (overrides the goal file)")
     run_parser.add_argument("--output-dir", default=None, help="Output directory (default: <project>/output)")
     sub.add_parser("docs", help="Regenerate the documentation set in docs/generated/ (same as: python generate_docs.py)")
+    reset_parser = sub.add_parser("reset", help="Restore the initial state: bundled v1 ruleset and an empty output directory")
+    reset_parser.add_argument("--output-dir", default=None, help="Output directory to clear (default: <project>/output)")
     args = parser.parse_args(argv)
 
     project_root = Path(__file__).resolve().parent.parent
+
+    if args.command == "reset":
+        initial = project_root / "config" / "rules.initial.json"
+        target = project_root / "config" / "rules.json"
+        shutil.copyfile(initial, target)
+        output_dir = Path(args.output_dir) if args.output_dir else project_root / "output"
+        removed = []
+        if output_dir.exists():
+            for child in sorted(output_dir.iterdir()):
+                if child.is_dir():
+                    shutil.rmtree(child)
+                else:
+                    child.unlink()
+                removed.append(child.name)
+        print(f"Restored {target} from {initial} (ruleset version 1).")
+        print(f"Cleared {output_dir}: {', '.join(removed) if removed else 'already empty'}.")
+        return 0
 
     if args.command == "docs":
         import importlib.util

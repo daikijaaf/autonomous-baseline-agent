@@ -30,6 +30,16 @@ reconciled with the freshly generated candidates: new patterns enter
 as active, existing models are re-checked against all current dots,
 and a model whose falsifier condition is met moves to weakened, and
 to retired when the condition is met again on a later run.
+
+On top of the registry status sits the outcome classification (the
+project's unit of outcome): every model is in exactly one of four
+verification categories: unverified, verified_surviving, weakened, or
+retired. A model counts as verified_surviving only after it has had
+enough genuine inspection opportunities since registration: at least
+3 later runs in which new dots actually arrived, or at least 14 days
+elapsed since registration, with its falsifier condition never met in
+that span. A run that adds no new dots is a re-read of the same data
+and is never counted as an inspection opportunity.
 """
 
 import re
@@ -259,8 +269,63 @@ def reconcile_models(registry, candidates, entries, metrics, run_date):
         record["first_seen"] = run_date
         record["last_checked"] = run_date
         record["runs_without_new"] = 0
+        record["inspection_opportunities"] = 0
         registry.append(record)
         log.append(("model added", f"Model {record['model_id']} ({record['rule']}: {record['key']}) entered the registry as active",
                     "The pattern met its generation threshold this run", "", "active"))
 
     return registry, log, dict(produced)
+
+
+VERIFICATION_CATEGORIES = ("verified_surviving", "unverified", "weakened", "retired")
+VERIFICATION_MIN_RUNS_WITH_NEW_DOTS = 3
+VERIFICATION_MIN_DAYS = 14
+
+
+def note_inspection_opportunities(registry, pre_existing_ids, new_dots_added):
+    """Count this run as an inspection opportunity for the models that
+    were already registered before it. An opportunity exists only
+    when the run brought in new dots: re-running over the same data
+    inspects nothing new and is not counted. Returns how many models
+    gained an opportunity."""
+    if new_dots_added <= 0:
+        return 0
+    counted = 0
+    for record in registry:
+        if record.get("model_id") in pre_existing_ids:
+            record["inspection_opportunities"] = record.get("inspection_opportunities", 0) + 1
+            counted += 1
+    return counted
+
+
+def verification_status(record, today):
+    """The outcome classification of one registry model, one of
+    VERIFICATION_CATEGORIES. Weakened and retired follow the registry
+    status (the falsifier was met). An active model is
+    verified_surviving only when it has accumulated at least
+    VERIFICATION_MIN_RUNS_WITH_NEW_DOTS inspection opportunities since
+    registration, or at least VERIFICATION_MIN_DAYS days have elapsed
+    since registration, without its falsifier ever being met; until
+    then it is unverified."""
+    if record.get("status") == "retired":
+        return "retired"
+    if record.get("status") == "weakened":
+        return "weakened"
+    if record.get("inspection_opportunities", 0) >= VERIFICATION_MIN_RUNS_WITH_NEW_DOTS:
+        return "verified_surviving"
+    first_seen = record.get("first_seen")
+    if first_seen:
+        try:
+            elapsed = (date.fromisoformat(today) - date.fromisoformat(first_seen)).days
+        except ValueError:
+            elapsed = 0
+        if elapsed >= VERIFICATION_MIN_DAYS:
+            return "verified_surviving"
+    return "unverified"
+
+
+def verification_counts(registry, today):
+    """Count the registry models per verification category. All four
+    categories are always present in the result."""
+    counts = Counter(verification_status(record, today) for record in registry)
+    return {category: counts.get(category, 0) for category in VERIFICATION_CATEGORIES}

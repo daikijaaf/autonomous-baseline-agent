@@ -22,8 +22,8 @@ BASELINE_FIELDS = ["date", "title", "source", "url", "category", "summary", "sta
 BASELINE_HEADERS = ["Date", "Title", "Source", "URL", "Category", "Summary", "Status"]
 CONNECTION_FIELDS = ["connection_id", "type", "basis", "dot_a", "dot_b", "dots", "strength", "detail"]
 CONNECTION_HEADERS = ["Connection ID", "Type", "Basis", "Dot A", "Dot B", "Dots", "Strength", "Detail"]
-MODEL_FIELDS = ["model_id", "rule", "status", "statement", "mechanism", "supporting_dots", "categories", "quantitative_evidence", "qualitative_evidence", "counter_evidence", "falsifier"]
-MODEL_HEADERS = ["Model ID", "Rule", "Status", "Model Statement", "Underlying Mechanism", "Supporting Dots", "Categories", "Quantitative Evidence", "Qualitative Evidence", "Counter-Evidence and Limits", "Falsifier"]
+MODEL_FIELDS = ["model_id", "rule", "status", "statement", "mechanism", "supporting_dots", "categories", "quantitative_evidence", "qualitative_evidence", "counter_evidence", "falsifier", "verification_status", "inspection_opportunities"]
+MODEL_HEADERS = ["Model ID", "Rule", "Status", "Model Statement", "Underlying Mechanism", "Supporting Dots", "Categories", "Quantitative Evidence", "Qualitative Evidence", "Counter-Evidence and Limits", "Falsifier", "Verification Status", "Inspection Opportunities"]
 EVOLUTION_FIELDS = ["timestamp", "kind", "detail", "reason", "before", "after"]
 EVOLUTION_HEADERS = ["Timestamp", "Kind", "Detail", "Reason", "Before", "After"]
 OPEN_ITEM_FIELDS = ["date_raised", "item", "source", "url", "reason"]
@@ -79,7 +79,7 @@ STRUCTURE_ROWS = [
     {
         "section": "Models",
         "location": "Model",
-        "contents": "Structured hypotheses generated from the metrics and connections by explicit threshold rules (entity convergence, category share rise, long thread). Each model states its underlying mechanism, quantitative and qualitative evidence, counter-evidence and limits, and a falsifier. Models persist across runs in a registry with a status (active, weakened, retired): on every run each model is re-checked against all current dots, and a model whose falsifier condition is met is weakened, then retired if the condition is met again. Models are hypotheses, not conclusions. If no pattern meets a threshold, no model is produced and that fact is logged in the Change Log.",
+        "contents": "Structured hypotheses generated from the metrics and connections by explicit threshold rules (entity convergence, category share rise, long thread). Each model states its underlying mechanism, quantitative and qualitative evidence, counter-evidence and limits, and a falsifier. Models persist across runs in a registry with a status (active, weakened, retired): on every run each model is re-checked against all current dots, and a model whose falsifier condition is met is weakened, then retired if the condition is met again. Each model also carries a verification category, the project's unit of outcome: unverified, verified_surviving (at least 3 later runs that brought in new dots, or at least 14 days since registration, with the falsifier never met; re-reading the same data does not count), weakened, or retired. Models are hypotheses, not conclusions. If no pattern meets a threshold, no model is produced and that fact is logged in the Change Log.",
         "update_cadence": "Every run, regenerated and reconciled over the full accumulated baseline",
         "owner": "baseline-agent",
         "approval_boundary": "The agent may only produce models its generation rules trigger. It may not invent a model, soften a falsifier, or present a model as a conclusion.",
@@ -145,6 +145,7 @@ def empty_state():
         "model_params": {},
         "rule_stats": {},
         "unclassified": [],
+        "outcome": {},
     }
 
 
@@ -170,12 +171,14 @@ def save_state(output_dir, state):
 def rules_rows(rules):
     rows = []
     for rule in sorted(rules["categories"], key=lambda c: c["priority"]):
+        keywords = list(rule["keywords"])
+        keywords += [" + ".join(group) + " (all required)" for group in rule.get("keyword_groups", [])]
         rows.append(
             {
                 "priority": rule["priority"],
                 "category": rule["name"],
                 "definition": rule["definition"],
-                "keywords": ", ".join(rule["keywords"]),
+                "keywords": ", ".join(keywords),
                 "sources": ", ".join(rule.get("sources", [])),
             }
         )
@@ -208,7 +211,7 @@ def render_workbook(output_dir, state, rules):
     _write_sheet(ws, CONNECTION_HEADERS, state.get("connections", []), CONNECTION_FIELDS, [13, 30, 55, 45, 45, 80, 10, 80])
 
     ws = wb.create_sheet("Model")
-    _write_sheet(ws, MODEL_HEADERS, state.get("models", []), MODEL_FIELDS, [10, 24, 10, 70, 80, 13, 30, 60, 50, 70, 60])
+    _write_sheet(ws, MODEL_HEADERS, state.get("models", []), MODEL_FIELDS, [10, 24, 10, 70, 80, 13, 30, 60, 50, 70, 60, 18, 13])
 
     ws = wb.create_sheet("Evolution Log")
     _write_sheet(ws, EVOLUTION_HEADERS, state.get("evolution_log", []), EVOLUTION_FIELDS, [22, 20, 70, 80, 30, 30])
@@ -262,6 +265,10 @@ def render_gap_report(output_dir, state, goal, run_entries, next_plan_text, run_
         f"- Dots in the baseline: {metrics.get('total_dots', 0)} (window {metrics.get('date_from', '')} to {metrics.get('date_to', '')})",
         f"- Connections: {len(state.get('connections', []))}",
         f"- Active models: {sum(1 for m in state.get('models', []) if m.get('status') == 'active')} of {len(state.get('models', []))} in the registry",
+        f"- Outcome (verified surviving models): {state.get('outcome', {}).get('counts', {}).get('verified_surviving', 0)}"
+        + (f"; verification categories: " + ", ".join(
+            f"{name} {count}" for name, count in state.get("outcome", {}).get("counts", {}).items())
+           if state.get("outcome", {}).get("counts") else ""),
         f"- Uncoded share: {metrics.get('uncoded_share', 0.0)}% ({metrics.get('uncoded_count', 0)} dots)",
         f"- Distinct sources with dots: {len(metrics.get('source_counts', {}))}",
         f"- Active sources: {', '.join(sorted(sid for sid, s in state.get('sources', {}).items() if s['status'] == 'active')) or 'none'}",

@@ -320,9 +320,24 @@ def run_pipeline(mode, project_root, output_dir, goal_path=None, deadline=None):
         threshold, no model is produced and that fact is recorded, not
         filled in."""
         params = state["model_params"]
+        pre_existing_ids = {m["model_id"] for m in state["models"] if m.get("model_id")}
         candidates = model.generate_models(state["baseline"], state.get("metrics", {}), state.get("connections", []), params)
         registry, log, produced = model.reconcile_models(state["models"], candidates, state["baseline"], state.get("metrics", {}), run_date)
         state["models"] = registry
+        # Outcome classification: this run is an inspection opportunity
+        # for the models registered before it only if it brought in new
+        # dots; re-reading the same data inspects nothing new. Each
+        # model then carries its verification category (unverified,
+        # verified_surviving, weakened, retired) and the run stores
+        # the category counts as the outcome block.
+        model.note_inspection_opportunities(registry, pre_existing_ids, stats["added"])
+        for record in registry:
+            record["verification_status"] = model.verification_status(record, run_date)
+        state["outcome"] = {
+            "unit": "verified surviving model",
+            "as_of": run_date,
+            "counts": model.verification_counts(registry, run_date),
+        }
         for kind, detail, reason, before, after in log:
             record_evolution(kind, detail, reason, before, after)
         stats["models"] = sum(1 for m in registry if m["status"] == "active")
