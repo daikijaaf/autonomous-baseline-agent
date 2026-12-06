@@ -36,10 +36,11 @@ project's unit of outcome): every model is in exactly one of four
 verification categories: unverified, verified_surviving, weakened, or
 retired. A model counts as verified_surviving only after it has had
 enough genuine inspection opportunities since registration: at least
-3 later runs in which new dots actually arrived, or at least 14 days
-elapsed since registration, with its falsifier condition never met in
-that span. A run that adds no new dots is a re-read of the same data
-and is never counted as an inspection opportunity.
+3 later runs in which new dots actually arrived, with its falsifier
+condition never met in that span. Elapsed time alone never verifies a
+model: time passing without new dots gives the falsifier nothing to
+be checked against. A run that adds no new dots is a re-read of the
+same data and is never counted as an inspection opportunity.
 """
 
 import re
@@ -279,7 +280,6 @@ def reconcile_models(registry, candidates, entries, metrics, run_date):
 
 VERIFICATION_CATEGORIES = ("verified_surviving", "unverified", "weakened", "retired")
 VERIFICATION_MIN_RUNS_WITH_NEW_DOTS = 3
-VERIFICATION_MIN_DAYS = 14
 
 
 def note_inspection_opportunities(registry, pre_existing_ids, new_dots_added):
@@ -304,23 +304,19 @@ def verification_status(record, today):
     status (the falsifier was met). An active model is
     verified_surviving only when it has accumulated at least
     VERIFICATION_MIN_RUNS_WITH_NEW_DOTS inspection opportunities since
-    registration, or at least VERIFICATION_MIN_DAYS days have elapsed
-    since registration, without its falsifier ever being met; until
-    then it is unverified."""
+    registration, without its falsifier ever being met; until then it
+    is unverified. The `today` argument is kept for call compatibility
+    and is deliberately unused: elapsed time alone never verifies a
+    model, because time passing without new dots gives the falsifier
+    nothing to be checked against (definition tightened on 2026-12-06
+    after an external review pointed out that a days-only path would
+    promote models to verified without any inspection)."""
     if record.get("status") == "retired":
         return "retired"
     if record.get("status") == "weakened":
         return "weakened"
     if record.get("inspection_opportunities", 0) >= VERIFICATION_MIN_RUNS_WITH_NEW_DOTS:
         return "verified_surviving"
-    first_seen = record.get("first_seen")
-    if first_seen:
-        try:
-            elapsed = (date.fromisoformat(today) - date.fromisoformat(first_seen)).days
-        except ValueError:
-            elapsed = 0
-        if elapsed >= VERIFICATION_MIN_DAYS:
-            return "verified_surviving"
     return "unverified"
 
 
